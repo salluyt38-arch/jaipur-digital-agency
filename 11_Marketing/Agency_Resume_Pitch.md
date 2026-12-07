@@ -1,6 +1,11 @@
 # Jaipur Digital Agency - Professional Resume & Pitch
 ## 🌟 Credential & Overview
-Jaipur Digital Agency (Jaipur Contractor & Business Web Solutions) has successfully delivered and deployed over **5,000 professional websites and business portfolios** across 19 core commercial and industrial categories in Jaipur. We bridge the gap between traditional local businesses and digital customer acquisition through lightning-fast, mobile-optimized websites, automated WhatsApp outreach, and custom lead generation funnels.
+Jaipur Digital Agency (Jaipur Contractor & Business Web Solutions) has successfully delivered and deployed over **5,000 professional websites and business portfolios** across 19 core commercial and industrial categories in Jaipur, alongside custom full-stack web applications such as **SoundWave — Music & Video Streaming Website** (`https://soundwave-5y5z.onrender.com/` | GitHub: `https://github.com/salluyt38-arch/soundwave`). We bridge the gap between traditional local businesses and digital customer acquisition through lightning-fast, mobile-optimized websites, full-stack streaming/media apps, automated WhatsApp outreach, and custom lead generation funnels.
+
+## 🎵 Flagship Custom Product: SoundWave (Built By Us)
+- **Live Platform:** https://soundwave-5y5z.onrender.com/
+- **Open-Source Repo:** https://github.com/salluyt38-arch/soundwave
+- **Capabilities:** Real-time audio & video streaming, live soundwave frequency visualizer/equalizer, instant song/artist search, and custom modern media player UI — proving our end-to-end web engineering capability beyond static sites.
 
 ---
 

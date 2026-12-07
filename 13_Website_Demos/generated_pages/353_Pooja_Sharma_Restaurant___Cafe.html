@@ -1,40 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pooja Sharma Restaurant & Cafe - Jaipur | Special Demo</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f8; color: #333; }
-        header { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; padding: 50px 20px; text-align: center; }
-        .container { max-width: 800px; margin: 30px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .cta { background: #00b894; color: white; padding: 15px 35px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; margin-top: 25px; font-size: 16px; }
-        .cta:hover { background: #00a884; }
-        .badge { background: #fdcb6e; color: #2d3436; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
-        .details { background: #fdf2f2; border-left: 4px solid #ff7675; padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Sharma Restaurant &amp; Cafe | Restaurant &amp; Cafe in Ajmer Road, Jaipur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;800&family=Outfit:wght@600;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #065f46;
+      --secondary: #059669;
+      --accent: #f59e0b;
+      --surface: #ecfdf5;
+      --dark: #022c22;
+      --hfont: 'Playfair Display', serif;
+      --bfont: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--bfont); background: #f8fafc; color: #1e293b; line-height: 1.6; }
+    .topnav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .topnav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .nav-brand { font-family: var(--hfont); font-weight: 800; font-size: 1.15rem; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a { color: #334155; text-decoration: none; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-pill { background: var(--primary); color: #fff !important; padding: 7px 14px; border-radius: 999px; }
+
+    .hero { color: #fff; padding: 54px 20px; }
+    .hero-split { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); }
+    .hero-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
+    .hero-media { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.35); border: 3px solid rgba(255,255,255,0.2); }
+    .hero-media img { width: 100%; height: 370px; object-fit: cover; display: block; }
+    .media-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(15,23,42,0.85); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+
+    .hero-cinema { background-size: cover; background-position: center; padding: 86px 20px; text-align: center; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
+    .hero-cinema-inner { max-width: 860px; margin: 0 auto; }
+    .hero-cinema .trust-row { justify-content: center; }
+    .hero-cinema .hero-cta { justify-content: center; }
+
+    .hero-editorial { background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%); color: #0f172a; padding-bottom: 30px; }
+    .editorial-wrap { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .hero-editorial h1 { color: var(--primary); }
+    .hero-editorial .hero-tagline { color: #475569; margin-inline: auto; }
+    .editorial-banner { margin-top: 28px; position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 45px rgba(15,23,42,0.12); }
+    .editorial-banner img { width: 100%; height: 360px; object-fit: cover; display: block; }
+    .editorial-trust { position: absolute; bottom: 16px; left: 16px; right: 16px; justify-content: center; }
+
+    .hero-kicker {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero-editorial .hero-kicker { background: var(--primary); color: #fff; border-color: transparent; }
+    h1 { font-family: var(--hfont); font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero-tagline { font-size: 1.08rem; opacity: 0.94; max-width: 640px; margin-bottom: 20px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .trust-pill { background: rgba(15,23,42,0.75); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; backdrop-filter: blur(6px); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; border: none; cursor: pointer; transition: transform 0.16s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-wa { background: #22c55e; color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,0.35); }
+    .btn-light { background: #fff; color: var(--primary); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.65); }
+
+    .section { max-width: 1160px; margin: 46px auto; padding: 0 20px; }
+    .section-title { font-family: var(--hfont); font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--primary); margin-bottom: 8px; }
+    .section-sub { color: #64748b; margin-bottom: 24px; }
+
+    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .info-tile { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid var(--primary); padding: 18px 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .info-tile h4 { color: var(--primary); margin-bottom: 6px; font-size: 0.98rem; }
+    .info-tile a { color: var(--secondary); font-weight: 700; text-decoration: none; }
+
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .ftab { padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; cursor: pointer; }
+    .ftab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .offer-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+    .offer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .offer-head h3 { font-size: 1.08rem; color: #0f172a; }
+    .offer-price { background: var(--surface); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+    .offer-card p { color: #475569; font-size: 0.92rem; margin-bottom: 14px; }
+    .offer-link { color: var(--secondary); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+
+    .callout-strip {
+      margin-top: 26px; background: var(--surface); border: 1px solid var(--secondary);
+      border-radius: 16px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .callout-strip h3 { color: var(--primary); margin-bottom: 4px; }
+    .callout-strip p { color: #334155; font-size: 0.94rem; }
+    .callout-badge { background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; }
+
+    .hi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; background: #fff; padding: 26px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .hi-item { font-weight: 600; color: #1e293b; padding: 8px 10px; background: #f8fafc; border-radius: 8px; }
+
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .gal-item { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(15,23,42,0.05); }
+    .gal-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gal-item figcaption { padding: 12px 16px; font-weight: 700; font-size: 0.9rem; color: #334155; }
+
+    .split-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .booking-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px; box-shadow: 0 12px 30px rgba(15,23,42,0.06); }
+    .booking-card h3 { font-family: var(--hfont); font-size: 1.5rem; color: var(--primary); margin-bottom: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; font-size: 0.95rem; }
+
+    .rev-grid { display: grid; gap: 14px; }
+    .rev-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .rev-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 6px; }
+    .rev-card p { color: #334155; font-size: 0.95rem; margin-bottom: 10px; }
+    .rev-card footer { font-size: 0.85rem; color: #64748b; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; }
+    .faq-item summary { font-weight: 700; cursor: pointer; color: #0f172a; }
+    .faq-item p { margin-top: 8px; color: #475569; font-size: 0.93rem; }
+
+    .claim-box {
+      background: linear-gradient(135deg, #0f172a, var(--dark)); color: #fff;
+      border-radius: 22px; padding: 40px 28px; text-align: center; box-shadow: 0 20px 45px rgba(15,23,42,0.22);
+    }
+    .claim-box h2 { font-family: var(--hfont); font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--accent); margin-bottom: 12px; }
+    .claim-box p { max-width: 680px; margin: 0 auto 22px; color: #cbd5e1; }
+
+    .floating-wa {
+      position: fixed; bottom: 22px; right: 22px; z-index: 60;
+      background: #22c55e; color: #fff; width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      text-decoration: none; box-shadow: 0 10px 25px rgba(34,197,94,0.45);
+    }
+    .site-footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 28px 20px; margin-top: 56px; font-size: 0.9rem; }
+    .site-footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .split-panel { grid-template-columns: 1fr; }
+      .hero-media img, .editorial-banner img { height: 240px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="badge">🔥 Exclusive Demo Website</div>
-        <h1>Pooja Sharma Restaurant & Cafe</h1>
-        <p>Restaurant • Jaipur</p>
-    </header>
-    <div class="container">
-        <h2>Aapka Business Online, Ab Sirf ₹350 Mein!</h2>
-        <p>Yeh professional landing page aapke business ke liye design kiya gaya hai jisse aapke Jaipur ke local customers bina kisi website problem ke direct aapse contact kar sakein.</p>
-        
-        <div class="details">
-            <p><strong>📍 Address:</strong> Ajmer Road, Jaipur, Rajasthan</p>
-            <p><strong>📞 Phone / WhatsApp:</strong> +91 8194485373</p>
-            <p><strong>🏷️ Category:</strong> Restaurant</p>
-        </div>
-
-        <h3>Website Claim Karne Ka Tarika:</h3>
-        <p>Is fully functional website ko apne business ke liye permanently live karne ke liye sirf <strong>₹350</strong> pay karein PhonePe QR / UPI ID par:</p>
-        <p><strong>UPI ID:</strong> <code>sallus1s2s3@axl</code></p>
-        
-        <a href="../payment_page.html" class="cta">Pay ₹350 & Get Website Live</a>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="#" class="nav-brand">Pooja Sharma Restaurant &amp; Cafe</a>
+      <div class="nav-links">
+        <a href="#offerings">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book-now">Enquiry</a>
+        <a href="#faq">FAQ</a>
+        <a href="../../index.html">All Demos</a>
+        <a href="../payment_page.html?client=Pooja%20Sharma%20Restaurant%20%26%20Cafe&category=Restaurant%20%26%20Cafe&amount=350" class="nav-pill">Activate ₹350</a>
+      </div>
     </div>
+  </nav>
+
+  
+        <header class="hero hero-cinema" style="background-image: linear-gradient(120deg, rgba(15,23,42,0.74), rgba(15,23,42,0.42)), url('../../assets/images/restaurant/img_1.jpg');">
+          <div class="hero-cinema-inner">
+            <span class="hero-kicker">Restaurant &amp; Cafe • Verified Jaipur Demo</span>
+            <h1>Pooja Sharma Restaurant &amp; Cafe</h1>
+            <p class="hero-tagline">Authentic Rajasthani Royal Thali, Wood-Fired Pizzas &amp; Fresh Cafe Brews in Ajmer Road</p>
+            <div class="trust-row"><span class="trust-pill">✓ FSSAI Certified Kitchen</span><span class="trust-pill">✓ 100% Fresh Ingredients</span><span class="trust-pill">✓ Dine-In &amp; Delivery</span><span class="trust-pill">★ 4.5 (360+ Reviews)</span></div>
+            <div class="hero-cta">
+              <a href="https://wa.me/918194485373?text=Hello%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Ajmer%20Road." target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
+              <a href="tel:+918194485373" class="btn btn-light">📞 +91 8194485373</a>
+              <a href="#book-now" class="btn btn-accent">⚡ Quick Enquiry</a>
+            </div>
+          </div>
+        </header>
+
+  <section class="section">
+    <div class="info-strip">
+      <div class="info-tile">
+        <h4>📍 Jaipur Address</h4>
+        <p>Ajmer Road, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Pooja%20Sharma%20Restaurant%20%26%20Cafe%20Ajmer%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+      </div>
+      <div class="info-tile">
+        <h4>📞 Direct Phone &amp; WhatsApp</h4>
+        <p><strong>+91 8194485373</strong><br><a href="https://wa.me/918194485373?text=Hello%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Ajmer%20Road." target="_blank">Chat Directly on WhatsApp →</a></p>
+      </div>
+      <div class="info-tile">
+        <h4>⏰ Business Hours</h4>
+        <p>Daily: 11:00 AM – 11:30 PM<br>Category: <strong>Restaurant &amp; Cafe</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="offerings">
+    <h2 class="section-title">Featured Restaurant &amp; Cafe Offerings</h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Ajmer Road, Jaipur customers.</p>
+    <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">Full Menu</button><button type="button" class="ftab " data-filter="starters">Starters &amp; Snacks</button><button type="button" class="ftab " data-filter="mains">Royal Thali &amp; Mains</button><button type="button" class="ftab " data-filter="beverages">Cafe &amp; Desserts</button></div>
+    <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="mains">
+              <div class="offer-head">
+                <h3>👑 Maharaja Rajasthani Thali</h3>
+                <span class="offer-price">₹320</span>
+              </div>
+              <p>Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Missi Roti, Boondi Raita &amp; Sweet</p>
+              <a href="https://wa.me/918194485373?text=Hi%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%91%91%20Maharaja%20Rajasthani%20Thali" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="starters">
+              <div class="offer-head">
+                <h3>🧀 Tandoori Paneer Tikka Platter</h3>
+                <span class="offer-price">₹249</span>
+              </div>
+              <p>Char-grilled cottage cheese cubes marinated in smoked spices with mint chutney</p>
+              <a href="https://wa.me/918194485373?text=Hi%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%A7%80%20Tandoori%20Paneer%20Tikka%20Platter" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="mains">
+              <div class="offer-head">
+                <h3>🍛 Special Kadai Paneer &amp; Butter Naan Combo</h3>
+                <span class="offer-price">₹299</span>
+              </div>
+              <p>Rich tomato-cashew gravy served hot with 2 garlic butter naans &amp; jeera rice</p>
+              <a href="https://wa.me/918194485373?text=Hi%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%8D%9B%20Special%20Kadai%20Paneer%20%26%20Butter%20Naan%20Combo" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="beverages">
+              <div class="offer-head">
+                <h3>☕ Signature Hazelnut Cold Coffee &amp; Brownie</h3>
+                <span class="offer-price">₹169</span>
+              </div>
+              <p>Thick Belgian chocolate blend topped with choco chips + warm walnut brownie</p>
+              <a href="https://wa.me/918194485373?text=Hi%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%E2%98%95%20Signature%20Hazelnut%20Cold%20Coffee%20%26%20Brownie" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article></div>
+    
+        <div class="callout-strip">
+          <div>
+            <h3>Today's Chef Special: 15% Off Family Combos</h3>
+            <p>Walk in with family or order directly on WhatsApp with zero third-party delivery commission.</p>
+          </div>
+          <span class="callout-badge">Pure Veg &amp; Fresh</span>
+        </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Customers Choose Pooja Sharma Restaurant &amp; Cafe</h2>
+    <p class="section-sub">Local expertise, verified service standards &amp; quick response across Jaipur.</p>
+    <div class="hi-grid"><div class="hi-item">✓ 100% Hygienic FSSAI Certified Kitchen</div><div class="hi-item">✓ Pure Veg &amp; Dedicated Jain Food Preparation</div><div class="hi-item">✓ AC Family Dining Hall + Open Rooftop Seating</div><div class="hi-item">✓ Birthday, Kitty Party &amp; Family Celebration Combos</div><div class="hi-item">✓ 30-Min Express Delivery across Ajmer Road</div><div class="hi-item">✓ Complimentary High-Speed Wi-Fi &amp; Valet Parking</div></div>
+  </section>
+
+  <section class="section" id="gallery">
+    <h2 class="section-title">Photo Showcase</h2>
+    <p class="section-sub">Real visual highlights representing our Restaurant &amp; Cafe experience.</p>
+    <div class="gal-grid"><figure class="gal-item">
+              <img src="../../assets/images/restaurant/img_2.jpg" alt="Pooja Sharma Restaurant &amp; Cafe Gallery 1" loading="lazy" />
+              <figcaption>Warm Family Dining Ambiance</figcaption>
+            </figure><figure class="gal-item">
+              <img src="../../assets/images/restaurant/img_3.jpg" alt="Pooja Sharma Restaurant &amp; Cafe Gallery 2" loading="lazy" />
+              <figcaption>Freshly Prepared Signature Dishes</figcaption>
+            </figure><figure class="gal-item">
+              <img src="../../assets/images/restaurant/img_4.jpg" alt="Pooja Sharma Restaurant &amp; Cafe Gallery 3" loading="lazy" />
+              <figcaption>Artisan Cafe Lounge Corner</figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="book-now">
+    <div class="split-panel">
+      <div class="booking-card">
+        <h3>Reserve a Table or Order Direct</h3>
+        <form id="waBookingForm">
+          <div class="field">
+            <label for="custName">Your Full Name</label>
+            <input id="custName" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="custChoice">Booking / Order Type</label>
+            <select id="custChoice"><option value="Table for 2 Guests">Table for 2 Guests</option><option value="Family Table (4–6 Guests)">Family Table (4–6 Guests)</option><option value="Party Booking (10+ Guests)">Party Booking (10+ Guests)</option><option value="Home Delivery Enquiry">Home Delivery Enquiry</option></select>
+          </div>
+          <div class="field">
+            <label for="custNote">Preferred Time / Requirement</label>
+            <input id="custNote" type="text" placeholder="e.g., Tomorrow 5 PM or Call back" />
+          </div>
+          <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Confirm Table / Order on WhatsApp</button>
+        </form>
+      </div>
+      <div>
+        <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.5★ / 360+ Reviews)</h3>
+        <div class="rev-grid" style="margin-top:14px;"><blockquote class="rev-card">
+              <div class="rev-stars">★★★★★</div>
+              <p>"Dal Baati Churma and Paneer Tikka tasted just like home! Super clean ambiance."</p>
+              <footer><strong>Nidhi Agarwal</strong> • Dine-in at Ajmer Road</footer>
+            </blockquote><blockquote class="rev-card">
+              <div class="rev-stars">★★★★★</div>
+              <p>"Quick service, polite staff, and great cafe coffee options for youngsters too."</p>
+              <footer><strong>Vikram Rathore</strong> • Family Dinner</footer>
+            </blockquote></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list" style="margin-top:14px;"><details class="faq-item" open>
+              <summary>Do you prepare Jain food without onion and garlic?</summary>
+              <p>Yes, we have a dedicated utensil setup and prepare fresh Jain thalis and starters on request.</p>
+            </details><details class="faq-item" >
+              <summary>Do you accept group &amp; birthday party bookings?</summary>
+              <p>Yes! Our Ajmer Road dining floor hosts 15 to 60 guests with customized buffet packages.</p>
+            </details><details class="faq-item" >
+              <summary>Is direct WhatsApp home delivery available?</summary>
+              <p>Yes, order directly via WhatsApp for faster delivery and special menu prices.</p>
+            </details></div>
+  </section>
+
+  <section class="section">
+    <div class="claim-box">
+      <h2>Own This Custom Website Permanently for Only ₹350</h2>
+      <p>Activate Pooja Sharma Restaurant &amp; Cafe online with your phone number (+91 8194485373), WhatsApp booking form, Google Maps pin, and category catalog live in minutes.</p>
+      <a href="../payment_page.html?client=Pooja%20Sharma%20Restaurant%20%26%20Cafe&category=Restaurant%20%26%20Cafe&amount=350" class="btn btn-wa" style="font-size:1.05rem;padding:15px 34px;">🚀 Pay ₹350 via UPI &amp; Go Live</a>
+    </div>
+  </section>
+
+  <a href="https://wa.me/918194485373?text=Hello%20Pooja%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Ajmer%20Road." target="_blank" class="floating-wa" title="WhatsApp Pooja Sharma Restaurant &amp; Cafe">💬</a>
+
+  <footer class="site-footer">
+    &copy; 2026 Pooja Sharma Restaurant &amp; Cafe • Ajmer Road, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.ftab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.offer-card').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
+        });
+      });
+    });
+    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const n = document.getElementById('custName').value.trim();
+      const ch = document.getElementById('custChoice').value;
+      const note = document.getElementById('custNote').value.trim();
+      const bizName = "Pooja Sharma Restaurant & Cafe";
+      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
+      window.open(`https://wa.me/918194485373?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  </script>
 </body>
 </html>

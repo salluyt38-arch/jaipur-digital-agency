@@ -1,40 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Priya Vijayvargiya Bangles & Handicrafts - Jaipur | Special Demo</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f8; color: #333; }
-        header { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; padding: 50px 20px; text-align: center; }
-        .container { max-width: 800px; margin: 30px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .cta { background: #00b894; color: white; padding: 15px 35px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; margin-top: 25px; font-size: 16px; }
-        .cta:hover { background: #00a884; }
-        .badge { background: #fdcb6e; color: #2d3436; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
-        .details { background: #fdf2f2; border-left: 4px solid #ff7675; padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya Vijayvargiya Bangles &amp; Handicrafts | Bangles &amp; Handicrafts in Tonk Road, Jaipur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;800&family=Outfit:wght@600;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --surface: #eff6ff;
+      --dark: #0f172a;
+      --hfont: 'Outfit', sans-serif;
+      --bfont: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--bfont); background: #f8fafc; color: #1e293b; line-height: 1.6; }
+    .topnav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .topnav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .nav-brand { font-family: var(--hfont); font-weight: 800; font-size: 1.15rem; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a { color: #334155; text-decoration: none; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-pill { background: var(--primary); color: #fff !important; padding: 7px 14px; border-radius: 999px; }
+
+    .hero { color: #fff; padding: 54px 20px; }
+    .hero-split { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); }
+    .hero-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 36px; align-items: center; }
+    .hero-media { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.35); border: 3px solid rgba(255,255,255,0.2); }
+    .hero-media img { width: 100%; height: 370px; object-fit: cover; display: block; }
+    .media-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(15,23,42,0.85); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+
+    .hero-cinema { background-size: cover; background-position: center; padding: 86px 20px; text-align: center; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
+    .hero-cinema-inner { max-width: 860px; margin: 0 auto; }
+    .hero-cinema .trust-row { justify-content: center; }
+    .hero-cinema .hero-cta { justify-content: center; }
+
+    .hero-editorial { background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%); color: #0f172a; padding-bottom: 30px; }
+    .editorial-wrap { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .hero-editorial h1 { color: var(--primary); }
+    .hero-editorial .hero-tagline { color: #475569; margin-inline: auto; }
+    .editorial-banner { margin-top: 28px; position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 45px rgba(15,23,42,0.12); }
+    .editorial-banner img { width: 100%; height: 360px; object-fit: cover; display: block; }
+    .editorial-trust { position: absolute; bottom: 16px; left: 16px; right: 16px; justify-content: center; }
+
+    .hero-kicker {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero-editorial .hero-kicker { background: var(--primary); color: #fff; border-color: transparent; }
+    h1 { font-family: var(--hfont); font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero-tagline { font-size: 1.08rem; opacity: 0.94; max-width: 640px; margin-bottom: 20px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .trust-pill { background: rgba(15,23,42,0.75); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; backdrop-filter: blur(6px); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; border: none; cursor: pointer; transition: transform 0.16s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-wa { background: #22c55e; color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,0.35); }
+    .btn-light { background: #fff; color: var(--primary); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.65); }
+
+    .section { max-width: 1160px; margin: 46px auto; padding: 0 20px; }
+    .section-title { font-family: var(--hfont); font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--primary); margin-bottom: 8px; }
+    .section-sub { color: #64748b; margin-bottom: 24px; }
+
+    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .info-tile { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid var(--primary); padding: 18px 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .info-tile h4 { color: var(--primary); margin-bottom: 6px; font-size: 0.98rem; }
+    .info-tile a { color: var(--secondary); font-weight: 700; text-decoration: none; }
+
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .ftab { padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; cursor: pointer; }
+    .ftab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .offer-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+    .offer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .offer-head h3 { font-size: 1.08rem; color: #0f172a; }
+    .offer-price { background: var(--surface); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+    .offer-card p { color: #475569; font-size: 0.92rem; margin-bottom: 14px; }
+    .offer-link { color: var(--secondary); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+
+    .callout-strip {
+      margin-top: 26px; background: var(--surface); border: 1px solid var(--secondary);
+      border-radius: 16px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .callout-strip h3 { color: var(--primary); margin-bottom: 4px; }
+    .callout-strip p { color: #334155; font-size: 0.94rem; }
+    .callout-badge { background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; }
+
+    .hi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; background: #fff; padding: 26px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .hi-item { font-weight: 600; color: #1e293b; padding: 8px 10px; background: #f8fafc; border-radius: 8px; }
+
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .gal-item { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 16px rgba(15,23,42,0.05); }
+    .gal-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gal-item figcaption { padding: 12px 16px; font-weight: 700; font-size: 0.9rem; color: #334155; }
+
+    .split-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .booking-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px; box-shadow: 0 12px 30px rgba(15,23,42,0.06); }
+    .booking-card h3 { font-family: var(--hfont); font-size: 1.5rem; color: var(--primary); margin-bottom: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; font-size: 0.95rem; }
+
+    .rev-grid { display: grid; gap: 14px; }
+    .rev-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .rev-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 6px; }
+    .rev-card p { color: #334155; font-size: 0.95rem; margin-bottom: 10px; }
+    .rev-card footer { font-size: 0.85rem; color: #64748b; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; }
+    .faq-item summary { font-weight: 700; cursor: pointer; color: #0f172a; }
+    .faq-item p { margin-top: 8px; color: #475569; font-size: 0.93rem; }
+
+    .claim-box {
+      background: linear-gradient(135deg, #0f172a, var(--dark)); color: #fff;
+      border-radius: 22px; padding: 40px 28px; text-align: center; box-shadow: 0 20px 45px rgba(15,23,42,0.22);
+    }
+    .claim-box h2 { font-family: var(--hfont); font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--accent); margin-bottom: 12px; }
+    .claim-box p { max-width: 680px; margin: 0 auto 22px; color: #cbd5e1; }
+
+    .floating-wa {
+      position: fixed; bottom: 22px; right: 22px; z-index: 60;
+      background: #22c55e; color: #fff; width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      text-decoration: none; box-shadow: 0 10px 25px rgba(34,197,94,0.45);
+    }
+    .site-footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 28px 20px; margin-top: 56px; font-size: 0.9rem; }
+    .site-footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .split-panel { grid-template-columns: 1fr; }
+      .hero-media img, .editorial-banner img { height: 240px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="badge">🔥 Exclusive Demo Website</div>
-        <h1>Priya Vijayvargiya Bangles & Handicrafts</h1>
-        <p>Bangles Store • Jaipur</p>
-    </header>
-    <div class="container">
-        <h2>Aapka Business Online, Ab Sirf ₹350 Mein!</h2>
-        <p>Yeh professional landing page aapke business ke liye design kiya gaya hai jisse aapke Jaipur ke local customers bina kisi website problem ke direct aapse contact kar sakein.</p>
-        
-        <div class="details">
-            <p><strong>📍 Address:</strong> Tonk Road, Jaipur, Rajasthan</p>
-            <p><strong>📞 Phone / WhatsApp:</strong> +91 8143810078</p>
-            <p><strong>🏷️ Category:</strong> Bangles Store</p>
-        </div>
-
-        <h3>Website Claim Karne Ka Tarika:</h3>
-        <p>Is fully functional website ko apne business ke liye permanently live karne ke liye sirf <strong>₹350</strong> pay karein PhonePe QR / UPI ID par:</p>
-        <p><strong>UPI ID:</strong> <code>sallus1s2s3@axl</code></p>
-        
-        <a href="../payment_page.html" class="cta">Pay ₹350 & Get Website Live</a>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="#" class="nav-brand">Priya Vijayvargiya Bangles &amp; Handicrafts</a>
+      <div class="nav-links">
+        <a href="#offerings">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book-now">Enquiry</a>
+        <a href="#faq">FAQ</a>
+        <a href="../../index.html">All Demos</a>
+        <a href="../payment_page.html?client=Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts&category=Bangles%20%26%20Handicrafts&amount=350" class="nav-pill">Activate ₹350</a>
+      </div>
     </div>
+  </nav>
+
+  
+        <header class="hero hero-split">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="hero-kicker">Bangles &amp; Handicrafts • Tonk Road, Jaipur</span>
+              <h1>Priya Vijayvargiya Bangles &amp; Handicrafts</h1>
+              <p class="hero-tagline">Custom-Sized Lac Chudi, Meenakari Sets &amp; Wedding Gift Trousseau in Tonk Road</p>
+              <div class="trust-row"><span class="trust-pill">✓ 100% Authentic Jaipur Lac</span><span class="trust-pill">✓ Custom Bridal Sizing</span><span class="trust-pill">✓ Retail &amp; Wholesale</span><span class="trust-pill">★ 4.6 (226+ Brides)</span></div>
+              <div class="hero-cta">
+                <a href="https://wa.me/918143810078?text=Hello%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Tonk%20Road." target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
+                <a href="tel:+918143810078" class="btn btn-light">📞 Call +91 8143810078</a>
+                <a href="../payment_page.html?client=Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts&category=Bangles%20%26%20Handicrafts&amount=350" class="btn btn-outline">₹350 Go-Live</a>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img src="../../assets/images/bangles/img_3.jpg" alt="Priya Vijayvargiya Bangles &amp; Handicrafts" />
+              <div class="media-badge">Serving Tonk Road &amp; Jaipur</div>
+            </div>
+          </div>
+        </header>
+
+  <section class="section">
+    <div class="info-strip">
+      <div class="info-tile">
+        <h4>📍 Jaipur Address</h4>
+        <p>Tonk Road, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%20Tonk%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+      </div>
+      <div class="info-tile">
+        <h4>📞 Direct Phone &amp; WhatsApp</h4>
+        <p><strong>+91 8143810078</strong><br><a href="https://wa.me/918143810078?text=Hello%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Tonk%20Road." target="_blank">Chat Directly on WhatsApp →</a></p>
+      </div>
+      <div class="info-tile">
+        <h4>⏰ Business Hours</h4>
+        <p>Daily: 10:00 AM – 9:00 PM<br>Category: <strong>Bangles &amp; Handicrafts</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="offerings">
+    <h2 class="section-title">Featured Bangles &amp; Handicrafts Offerings</h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Tonk Road, Jaipur customers.</p>
+    <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">All Collections</button><button type="button" class="ftab " data-filter="bridal">Bridal Chuda</button><button type="button" class="ftab " data-filter="lac">Lac Bangles</button><button type="button" class="ftab " data-filter="wholesale">Kundan &amp; Wholesale</button></div>
+    <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="bridal">
+              <div class="offer-head">
+                <h3>💍 Royal Bridal Suhag Chuda Set</h3>
+                <span class="offer-price">₹1499</span>
+              </div>
+              <p>Handcrafted maroon &amp; gold lac chuda studded with AD stones &amp; pearls (Sizes 2.2–2.8)</p>
+              <a href="https://wa.me/918143810078?text=Hi%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%92%8D%20Royal%20Bridal%20Suhag%20Chuda%20Set" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="lac">
+              <div class="offer-head">
+                <h3>🎨 Authentic Jaipur Lac Bangle Box (Set of 12)</h3>
+                <span class="offer-price">₹399 / Set</span>
+              </div>
+              <p>Skin-safe natural lac bangles hand-painted with meenakari &amp; mirror work</p>
+              <a href="https://wa.me/918143810078?text=Hi%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%8E%A8%20Authentic%20Jaipur%20Lac%20Bangle%20Box%20%28Set%20of%2012%29" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="wholesale">
+              <div class="offer-head">
+                <h3>✨ Kundan Meenakari Bridal Choker &amp; Bangle Combo</h3>
+                <span class="offer-price">₹2699</span>
+              </div>
+              <p>Statement wedding necklace, jhumkas &amp; matching kadas in velvet gift box</p>
+              <a href="https://wa.me/918143810078?text=Hi%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%E2%9C%A8%20Kundan%20Meenakari%20Bridal%20Choker%20%26%20Bangle%20Combo" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article><article class="offer-card" data-group="wholesale">
+              <div class="offer-head">
+                <h3>🎁 Wedding Mehndi &amp; Return Gift Bulk Packs</h3>
+                <span class="offer-price">Wholesale Factory Price</span>
+              </div>
+              <p>25+ colorful lac/glass bangle gift pouches customized for sangeet favors</p>
+              <a href="https://wa.me/918143810078?text=Hi%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20please%20share%20details%20%26%20pricing%20for%3A%20%F0%9F%8E%81%20Wedding%20Mehndi%20%26%20Return%20Gift%20Bulk%20Packs" target="_blank" class="offer-link">Enquire on WhatsApp →</a>
+            </article></div>
+    
+        <div class="callout-strip">
+          <div>
+            <h3>Wrist Size Guide: 2.2 (2.12") • 2.4 (2.25") • 2.6 (2.37") • 2.8 (2.50")</h3>
+            <p>Share your lehenga photo on WhatsApp for custom color-matched bridal lac chuda crafting in 48 hours.</p>
+          </div>
+          <span class="callout-badge">Handmade Craft</span>
+        </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Customers Choose Priya Vijayvargiya Bangles &amp; Handicrafts</h2>
+    <p class="section-sub">Local expertise, verified service standards &amp; quick response across Jaipur.</p>
+    <div class="hi-grid"><div class="hi-item">✓ Direct from Master Artisans (Zero Middleman Price)</div><div class="hi-item">✓ Custom Size Matching: 2.2, 2.4, 2.6, 2.8 &amp; Kids Sizes</div><div class="hi-item">✓ Color Customization to Match Bridal Lehenga/Saree</div><div class="hi-item">✓ Shockproof Bubble-Wrap Packaging Across India &amp; Abroad</div><div class="hi-item">✓ Special Wholesale Discounts for Wedding Trousseau</div><div class="hi-item">✓ Showroom Located in Heart of Tonk Road</div></div>
+  </section>
+
+  <section class="section" id="gallery">
+    <h2 class="section-title">Photo Showcase</h2>
+    <p class="section-sub">Real visual highlights representing our Bangles &amp; Handicrafts experience.</p>
+    <div class="gal-grid"><figure class="gal-item">
+              <img src="../../assets/images/bangles/img_4.jpg" alt="Priya Vijayvargiya Bangles &amp; Handicrafts Gallery 1" loading="lazy" />
+              <figcaption>Colorful Jaipur Lac Bangle Collection</figcaption>
+            </figure><figure class="gal-item">
+              <img src="../../assets/images/bangles/img_5.jpg" alt="Priya Vijayvargiya Bangles &amp; Handicrafts Gallery 2" loading="lazy" />
+              <figcaption>Bridal Kundan &amp; Gemstone Jewelry</figcaption>
+            </figure><figure class="gal-item">
+              <img src="../../assets/images/bangles/img_6.jpg" alt="Priya Vijayvargiya Bangles &amp; Handicrafts Gallery 3" loading="lazy" />
+              <figcaption>Authentic Rajasthani Handicraft Art</figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="book-now">
+    <div class="split-panel">
+      <div class="booking-card">
+        <h3>Order Custom Bridal Size or Bulk Pack</h3>
+        <form id="waBookingForm">
+          <div class="field">
+            <label for="custName">Your Full Name</label>
+            <input id="custName" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="custChoice">Select Bangle Size / Order Type</label>
+            <select id="custChoice"><option value="Size 2.4 (Medium) - Bridal Chuda">Size 2.4 (Medium) - Bridal Chuda</option><option value="Size 2.6 (Standard) - Lac Set">Size 2.6 (Standard) - Lac Set</option><option value="Size 2.2 / 2.8 Custom Fit">Size 2.2 / 2.8 Custom Fit</option><option value="Bulk Wedding / Wholesale Order (20+ Sets)">Bulk Wedding / Wholesale Order (20+ Sets)</option></select>
+          </div>
+          <div class="field">
+            <label for="custNote">Preferred Time / Requirement</label>
+            <input id="custNote" type="text" placeholder="e.g., Tomorrow 5 PM or Call back" />
+          </div>
+          <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Send Custom Order on WhatsApp</button>
+        </form>
+      </div>
+      <div>
+        <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.6★ / 226+ Reviews)</h3>
+        <div class="rev-grid" style="margin-top:14px;"><blockquote class="rev-card">
+              <div class="rev-stars">★★★★★</div>
+              <p>"Matched my maroon lehenga shade perfectly! Lightweight, glossy and super comfortable."</p>
+              <footer><strong>Pooja &amp; Anjali Rathore</strong> • Bridal Trousseau Shopping</footer>
+            </blockquote><blockquote class="rev-card">
+              <div class="rev-stars">★★★★★</div>
+              <p>"Ordered 50 lac bangle boxes at wholesale rates — every guest loved the Jaipur craft!"</p>
+              <footer><strong>Meenakshi Goyal</strong> • Sangeet Return Gifts</footer>
+            </blockquote></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list" style="margin-top:14px;"><details class="faq-item" open>
+              <summary>How do I know my exact bangle size before ordering on WhatsApp?</summary>
+              <p>Measure the inner diameter of any well-fitting bangle in inches: 2.25 in = Size 2.4, 2.37 in = Size 2.6, 2.50 in = Size 2.8.</p>
+            </details><details class="faq-item" >
+              <summary>Are your lac bangles safe for sensitive skin?</summary>
+              <p>Yes! We use traditional Jaipur natural shellac (lac) without harsh chemicals or sharp inner edges.</p>
+            </details><details class="faq-item" >
+              <summary>Do you ship wedding return-gift orders outside Jaipur?</summary>
+              <p>Yes, we safely bubble-wrap and courier bulk wedding orders pan-India and worldwide.</p>
+            </details></div>
+  </section>
+
+  <section class="section">
+    <div class="claim-box">
+      <h2>Own This Custom Website Permanently for Only ₹350</h2>
+      <p>Activate Priya Vijayvargiya Bangles &amp; Handicrafts online with your phone number (+91 8143810078), WhatsApp booking form, Google Maps pin, and category catalog live in minutes.</p>
+      <a href="../payment_page.html?client=Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts&category=Bangles%20%26%20Handicrafts&amount=350" class="btn btn-wa" style="font-size:1.05rem;padding:15px 34px;">🚀 Pay ₹350 via UPI &amp; Go Live</a>
+    </div>
+  </section>
+
+  <a href="https://wa.me/918143810078?text=Hello%20Priya%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Tonk%20Road." target="_blank" class="floating-wa" title="WhatsApp Priya Vijayvargiya Bangles &amp; Handicrafts">💬</a>
+
+  <footer class="site-footer">
+    &copy; 2026 Priya Vijayvargiya Bangles &amp; Handicrafts • Tonk Road, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.ftab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.offer-card').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
+        });
+      });
+    });
+    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const n = document.getElementById('custName').value.trim();
+      const ch = document.getElementById('custChoice').value;
+      const note = document.getElementById('custNote').value.trim();
+      const bizName = "Priya Vijayvargiya Bangles & Handicrafts";
+      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
+      window.open(`https://wa.me/918143810078?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  </script>
 </body>
 </html>

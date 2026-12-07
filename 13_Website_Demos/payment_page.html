@@ -1,54 +1,260 @@
 <!DOCTYPE html>
-<html lang="hi-IN">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Payment - Pink City Business Agency</title>
-<style>
-* {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body {background:#f3f4f6;color:#111827;display:flex;flex-direction:column;min-height:100vh}
-header {background:#2563eb;color:#fff;padding:16px 24px;text-align:center;position:sticky;top:0;z-index:10}
-header h1 {font-size:1.1rem;letter-spacing:1px}
-main {max-width:460px;margin:40px auto;padding:0 16px;flex:1}
-.card {background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.qr-box {background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:22px;text-align:center;margin-bottom:24px}
-.qr-box img {width:210px;height:210px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.qr-box p {margin-top:12px;color:#6b7280;font-size:.85rem}
-.upi-id {margin-bottom:24px;font-size:.9rem;color:#4b5563;word-break:break-all}
-.upi-id b {color:#111827}
-.amount {display:flex;justify-content:space-between;align-items:center;border:2px dashed #e5e7eb;border-radius:12px;padding:14px;margin-bottom:24px}
-.amount b {font-size:1.2rem;color:#2563eb}
-.btn {width:100%;background:#2563eb;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
-.btn:active {transform:scale(.98)}
-.success {display:none;text-align:center;padding:40px 20px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.success .tick {font-size:48px;color:#16a34a;margin-bottom:16px}
-.success h2 {color:#111827;margin-bottom:8px}
-.success p {color:#6b7280;font-size:.9rem}
-footer {text-align:center;padding:24px;color:#6b7280;font-size:.8rem;border-top:1px solid #e5e7eb}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activate Your Website (₹350) - Jaipur Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    header .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; }
+    header .back-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    main {
+      max-width: 520px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .client-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .client-cat { color: #64748b; font-size: 0.92rem; margin-bottom: 20px; }
+    .amount-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .amount-bar span { color: #475569; font-weight: 600; font-size: 0.92rem; }
+    .amount-bar strong { font-size: 1.6rem; color: #059669; font-weight: 800; }
+    .qr-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+    .upi-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .upi-code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .copy-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .benefits {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .actions { display: grid; gap: 12px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-upi { background: #2563eb; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-confirm { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .success {
+      display: none;
+      text-align: center;
+      padding: 28px 14px;
+    }
+    .success .tick {
+      width: 64px;
+      height: 64px;
+      line-height: 64px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 auto 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-<header><h1>💳 Payment - Pink City Business Agency</h1></header>
-<main>
-<div class="card">
-<div class="qr-box">
-<img src="C:/Users/pc/AppData/Local/hermes/cache/images/img_532ec1de6735.jpg" alt="UPI QR">
-<div class="upi-id"><b>UPI ID:</b> sallus1s2s3@axl<br><b>Bank:</b> Kotak Mahindra - 9166</div>
-</div>
-<div class="amount"><span>Amount</span><b id="amt">₹ 4,999</b></div>
-<button class="btn" id="payBtn">I have Paid / Confirm Payment</button>
-</div>
-<div class="success" id="success">
-<div class="tick">✓</div>
-<h2>Payment Received</h2>
-<p>Hum aapse jald hi sampark karenge. Aapki demo website taiyaar ki ja rahi hai.</p>
-</div>
-</main>
-<footer>Pink City Business Agency · Jaipur · Demo payment page</footer>
-<script>
-document.getElementById('payBtn').onclick=function(){
-document.getElementById('payBtn').style.display='none';
-document.getElementById('success').style.display='block';
-}
-</script>
+  <header>
+    <div class="brand">Jaipur Digital Agency</div>
+    <a href="../index.html" class="back-link">← All 1,000 Client Demos</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <div id="payForm">
+        <span class="pill">Instant Website Activation • One-Time Fee</span>
+        <h1 class="client-title" id="clientName">Your Business Website</h1>
+        <p class="client-cat" id="clientCat">Custom Jaipur Business Landing Page</p>
+
+        <div class="amount-bar">
+          <span>Lifetime Demo Activation</span>
+          <strong id="amountText">₹350</strong>
+        </div>
+
+        <div class="qr-box">
+          <img src="../assets/images/upi_qr_350.png" alt="Scan UPI QR to Pay ₹350" />
+          <div class="upi-row">
+            <span class="upi-code" id="upiId">sallus1s2s3@axl</span>
+            <button type="button" class="copy-btn" id="copyBtn">Copy UPI ID</button>
+          </div>
+          <p style="margin-top:10px;color:#64748b;font-size:0.82rem;">PhonePe • Google Pay • Paytm • BHIM UPI</p>
+        </div>
+
+        <ul class="benefits">
+          <li>✓ Custom phone, WhatsApp CTA, pricing &amp; Google Maps integration</li>
+          <li>✓ Mobile-friendly fast loading site live within 10 minutes</li>
+          <li>✓ Zero hidden monthly charges for static hosting setup</li>
+        </ul>
+
+        <div class="actions">
+          <a id="upiAppBtn" href="upi://pay?pa=sallus1s2s3@axl&pn=Jaipur%20Digital%20Agency&am=350&cu=INR" class="btn btn-upi">Pay ₹350 via UPI App (Mobile)</a>
+          <a id="waConfirmBtn" href="https://wa.me/?text=Hi%2C%20I%20have%20paid%20%E2%82%B9350%20for%20my%20website%20demo." target="_blank" class="btn btn-wa">Send Payment Screenshot on WhatsApp</a>
+          <button type="button" class="btn btn-confirm" id="confirmBtn">I Have Completed Payment ✓</button>
+        </div>
+      </div>
+
+      <div class="success" id="successBox">
+        <div class="tick">✓</div>
+        <h2 style="margin-bottom:8px;">Payment Confirmation Noted!</h2>
+        <p style="color:#475569;font-size:0.95rem;margin-bottom:18px;">
+          Thank you! Please share your payment screenshot on WhatsApp so our Jaipur Digital Agency team activates your live website immediately.
+        </p>
+        <a id="waFinalBtn" href="https://wa.me/?text=Payment%20Done" target="_blank" class="btn btn-wa">Open WhatsApp to Send Screenshot</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>Jaipur Digital Agency • Trusted by 1,000+ Jaipur Local Businesses</footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const client = params.get('client') || 'Your Jaipur Business Demo';
+      const category = params.get('category') || 'Jaipur Digital Agency Client Showcase';
+      const rawAmt = params.get('amount') || '350';
+      const amt = /^\d+$/.test(rawAmt) ? rawAmt : '350';
+
+      document.getElementById('clientName').textContent = client;
+      document.getElementById('clientCat').textContent = category;
+      document.getElementById('amountText').textContent = '₹' + amt;
+
+      const upiUrl = `upi://pay?pa=sallus1s2s3@axl&pn=${encodeURIComponent('Jaipur Digital Agency')}&am=${encodeURIComponent(amt)}&tn=${encodeURIComponent('Website Activation - ' + client)}&cu=INR`;
+      document.getElementById('upiAppBtn').href = upiUrl;
+      document.getElementById('upiAppBtn').textContent = `Pay ₹${amt} via UPI App (Mobile)`;
+
+      const waMsg = `Hello Jaipur Digital Agency, I have paid ₹${amt} via UPI (sallus1s2s3@axl) to activate the website for "${client}" (${category}). Attaching screenshot!`;
+      const waHref = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('waConfirmBtn').href = waHref;
+      document.getElementById('waFinalBtn').href = waHref;
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        navigator.clipboard?.writeText('sallus1s2s3@axl');
+        this.textContent = 'Copied!';
+        setTimeout(() => { this.textContent = 'Copy UPI ID'; }, 1800);
+      });
+
+      document.getElementById('confirmBtn').addEventListener('click', function () {
+        document.getElementById('payForm').style.display = 'none';
+        document.getElementById('successBox').style.display = 'block';
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -648,7 +648,7 @@ def main():
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="{admin_url}">📊 Admin &amp; Leads</a>
+        <a href="#faq">FAQ</a>
         <a href="../../index.html">All Demos</a>
         <a href="{pay_url}" class="nav-pill">Activate ₹350</a>
       </div>
@@ -675,8 +675,8 @@ def main():
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured {html.escape(cat_display)} Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for {html.escape(short_area)}, Jaipur customers. <a href="{admin_url}#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
+    <h2 class="section-title">Featured {html.escape(cat_display)} Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for {html.escape(short_area)}, Jaipur customers.</p>
     <div class="filter-tabs" id="filterTabs">{tabs_html}</div>
     <div class="offer-grid" id="offerGrid">{cards_html}</div>
     {data['extra_section']}
@@ -718,7 +718,7 @@ def main():
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 {html.escape(data['booking_btn'])}</button>
         </form>
         <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
-          ✓ Enquiry saved to Lead Dashboard! <a href="{admin_url}" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+          ✓ Thank you! Your enquiry has been received &amp; WhatsApp is opening now.
         </div>
       </div>
       <div>
@@ -744,7 +744,7 @@ def main():
   <a href="{wa_url}" data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp {name_esc}">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 <span data-bind="name">{name_esc}</span> • <span data-bind="locality">{html.escape(locality)}</span> • <a href="{admin_url}">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">{name_esc}</span> • <span data-bind="locality">{html.escape(locality)}</span> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
   <script id="clientDefaultConfig" type="application/json">{client_config_json}</script>

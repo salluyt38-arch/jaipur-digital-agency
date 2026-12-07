@@ -48,7 +48,6 @@ for i, lead in enumerate(leads[:1000]):
             <td style="white-space:nowrap;">
                 <a href="{wa_link}" target="_blank" class="btn">💬 Send WhatsApp</a>
                 <a href="{html_lib.escape(rel_path)}" target="_blank" class="btn btn-sec">👁 Demo</a>
-                <a href="admin.html?client={cid}" target="_blank" class="btn btn-adm">📊 Admin</a>
             </td>
         </tr>""")
 
@@ -77,7 +76,7 @@ html_out = f"""<!DOCTYPE html>
     <div class="top">
         <div>
             <h1>🎯 Verified Jaipur WhatsApp Leads ({len(rows_html)} Active Numbers)</h1>
-            <p style="margin:6px 0 0;">All demo links verified against <code>13_Website_Demos/generated_pages/</code> (0 broken 404 URLs). <a href="admin.html" style="color:#075e54;font-weight:bold;">Open Full Admin CRM →</a></p>
+            <p style="margin:6px 0 0;">All demo links verified against <code>13_Website_Demos/generated_pages/</code> (0 broken 404 URLs).</p>
         </div>
         <input id="q" class="search" type="search" placeholder="Filter by ID, name, area, phone..." />
     </div>

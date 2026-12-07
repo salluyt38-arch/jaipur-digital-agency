@@ -310,18 +310,8 @@
     .card-actions {
       margin-top: auto;
       display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 6px;
-    }
-    .btn-admin {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 10px 10px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.82rem;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
     .btn-demo {
       text-align: center;
@@ -385,7 +375,6 @@
       <a href="#" class="brand"><span class="brand-dot"></span> Jaipur Digital Agency</a>
       <div class="nav-right">
         <span class="upi-chip">UPI: sallus1s2s3@axl</span>
-        <a href="admin.html" class="nav-cta" style="background:#10b981;color:#022c22;">📊 Admin &amp; Leads</a>
         <a href="13_Website_Demos/payment_page.html?client=Jaipur%20Business%20Website&amount=350" class="nav-cta">Activate @ ₹350</a>
       </div>
     </div>
@@ -529,15 +518,14 @@
               <span class="layout-pill">${c.layout || 'Custom UI'}</span>
             </div>
             <div class="card-body" style="border-top-color:${c.accent || '#0f766e'}">
-              <div class="card-id">DEMO #${c.id} • ${c.theme_name || 'Signature Theme'}${ov.services ? ' • Custom Services ✓' : ''}</div>
+              <div class="card-id">DEMO #${c.id} • ${c.theme_name || 'Signature Theme'}</div>
               <h3>${dName}</h3>
               <div class="card-meta">
                 <span>📍 ${dLoc}</span>
                 <span>📞 +91 ${dPhone}</span>
               </div>
               <div class="card-actions">
-                <a href="${c.path}" class="btn-demo">Open Demo →</a>
-                <a href="admin.html?client=${c.id}" class="btn-admin">Admin</a>
+                <a href="${c.path}" class="btn-demo">Open Live Demo →</a>
                 <a href="${payHref}" class="btn-pay">₹350</a>
               </div>
             </div>

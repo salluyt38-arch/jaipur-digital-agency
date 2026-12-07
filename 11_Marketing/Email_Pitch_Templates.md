@@ -23,7 +23,7 @@
   Regards,
   **Jaipur Digital Agency** (`salluyt38@gmail.com`)
 
-## 2. Follow-Up (After Voice Pitch / MP3 Attachment)
-- **Subject:** `Voice Pitch + Portfolio Resume attached — {{Business Name}}`
-- **Attachment:** `pitch_1.mp3` (Hindi Voice Intro)
+## 2. Clean Text-Only Follow-Up (No Voice Attachment)
+- **Subject:** `Follow-Up: {{Business Name}} Website Demo & SoundWave Portfolio`
+- **Format:** Text + Links only (`portfolio_resume.html`, `https://soundwave-5y5z.onrender.com/`, and demo URL — no voice MP3 attached).
 - **Rule:** Never dispatch without explicit approval from user (`mail_approval == "APPROVED"`).

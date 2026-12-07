@@ -36,7 +36,7 @@ Jaipur Digital Agency (Jaipur Contractor & Business Web Solutions) has successfu
 **English:**
 "Hello [Client Name]! Calling from Jaipur Digital Agency. We've created a professional digital portfolio and live demo website for your business to get direct WhatsApp inquiries. Check the demo: [Link]. Activate your live site today for only ₹350!"
 
-### Script 2: Voice Pitch / Call-After-Message Follow-Up
+### Script 2: WhatsApp / Call Follow-Up (Text Only)
 **Hindi:**
 "Hello sir, maine aapko WhatsApp par ek professional demo website aur digital agency resume ka link bheja tha. Jaipur mein aapke jaise top contractors/businesses ke liye humne 5,000+ websites banayi hain. Sirf ₹350 mein aapki live website active ho jayegi aur direct clients aane lagenge. Kya hum ise aaj live karein?"
 

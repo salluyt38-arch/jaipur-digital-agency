@@ -10,8 +10,10 @@ import urllib.parse
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_JSON = os.path.join(BASE_DIR, "scripts", "clients_source.json")
+OVERRIDES_JSON = os.path.join(BASE_DIR, "scripts", "client_overrides.json")
 PAGES_DIR = os.path.join(BASE_DIR, "13_Website_Demos", "generated_pages")
 CLIENTS_JSON = os.path.join(BASE_DIR, "assets", "clients.json")
+DEFAULTS_JSON = os.path.join(BASE_DIR, "assets", "category_defaults.json")
 
 CATEGORY_KEY = {
     "Properties & Builders": "properties",
@@ -303,12 +305,12 @@ def render_hero(layout, name_esc, cat_display, short_area, tagline_esc, trust_ht
           <div class="hero-grid">
             <div class="hero-copy">
               <span class="hero-kicker">{html.escape(cat_display)} • {html.escape(short_area)}, Jaipur</span>
-              <h1>{name_esc}</h1>
-              <p class="hero-tagline">{tagline_esc}</p>
+              <h1 data-bind="name">{name_esc}</h1>
+              <p class="hero-tagline" data-bind="tagline">{tagline_esc}</p>
               <div class="trust-row">{trust_html}</div>
               <div class="hero-cta">
-                <a href="{wa_url}" target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
-                <a href="tel:+91{phone}" class="btn btn-light">📞 Call +91 {phone}</a>
+                <a href="{wa_url}" data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
+                <a href="tel:+91{phone}" data-bind-tel="full" class="btn btn-light">📞 Call +91 {phone}</a>
                 <a href="{pay_url}" class="btn btn-outline">₹350 Go-Live</a>
               </div>
             </div>
@@ -323,12 +325,12 @@ def render_hero(layout, name_esc, cat_display, short_area, tagline_esc, trust_ht
         <header class="hero hero-cinema" style="background-image: linear-gradient(120deg, rgba(15,23,42,0.74), rgba(15,23,42,0.42)), url('{hero_img}');">
           <div class="hero-cinema-inner">
             <span class="hero-kicker">{html.escape(cat_display)} • Verified Jaipur Demo</span>
-            <h1>{name_esc}</h1>
-            <p class="hero-tagline">{tagline_esc}</p>
+            <h1 data-bind="name">{name_esc}</h1>
+            <p class="hero-tagline" data-bind="tagline">{tagline_esc}</p>
             <div class="trust-row">{trust_html}</div>
             <div class="hero-cta">
-              <a href="{wa_url}" target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
-              <a href="tel:+91{phone}" class="btn btn-light">📞 +91 {phone}</a>
+              <a href="{wa_url}" data-bind-wa="1" target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
+              <a href="tel:+91{phone}" data-bind-tel="short" class="btn btn-light">📞 +91 {phone}</a>
               <a href="#book-now" class="btn btn-accent">⚡ Quick Enquiry</a>
             </div>
           </div>
@@ -338,11 +340,11 @@ def render_hero(layout, name_esc, cat_display, short_area, tagline_esc, trust_ht
       <div class="editorial-wrap">
         <div class="editorial-top">
           <span class="hero-kicker">{html.escape(cat_display)} • {html.escape(short_area)}, Jaipur</span>
-          <h1>{name_esc}</h1>
-          <p class="hero-tagline">{tagline_esc}</p>
+          <h1 data-bind="name">{name_esc}</h1>
+          <p class="hero-tagline" data-bind="tagline">{tagline_esc}</p>
           <div class="hero-cta" style="justify-content:center;">
-            <a href="{wa_url}" target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
-            <a href="tel:+91{phone}" class="btn btn-light">📞 Call +91 {phone}</a>
+            <a href="{wa_url}" data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
+            <a href="tel:+91{phone}" data-bind-tel="full" class="btn btn-light">📞 Call +91 {phone}</a>
             <a href="{pay_url}" class="btn btn-accent">🚀 Activate ₹350</a>
           </div>
         </div>
@@ -358,6 +360,27 @@ def main():
     with open(SOURCE_JSON, "r", encoding="utf-8") as f:
         records = json.load(f)
 
+    overrides = {}
+    if os.path.isfile(OVERRIDES_JSON):
+        with open(OVERRIDES_JSON, "r", encoding="utf-8") as f:
+            overrides = json.load(f)
+
+    # Save structured category defaults for Admin Dashboard Services Editor
+    cat_defaults = {}
+    for cat_display, cat_key in CATEGORY_KEY.items():
+        d = build_category_data(cat_key, f"Sample {cat_display}", "Jaipur", 0)
+        cat_defaults[cat_display] = {
+            "tagline": d["tagline"],
+            "hours": d["hours"],
+            "services": [
+                {"group": grp, "title": title, "desc": desc, "price": price}
+                for grp, title, desc, price in d["items"]
+            ],
+        }
+    os.makedirs(os.path.dirname(DEFAULTS_JSON), exist_ok=True)
+    with open(DEFAULTS_JSON, "w", encoding="utf-8") as f:
+        json.dump(cat_defaults, f, ensure_ascii=False, indent=2)
+
     # Verify every asset file exists and is non-empty
     for cat_key, imgs in CATEGORY_IMAGES.items():
         for rel in imgs:
@@ -369,14 +392,15 @@ def main():
     for rec in records:
         cid = int(rec["id"])
         filename = rec["filename"]
-        name = rec["name"]
+        ov = overrides.get(str(cid), {})
+        name = ov.get("name") or rec["name"]
         cat_display = rec["category"]
         cat_key = CATEGORY_KEY[cat_display]
-        locality = rec["locality"]
+        locality = ov.get("locality") or rec["locality"]
         short_area = locality.split(",")[0].strip()
-        phone = rec["phone"]
+        phone = str(ov.get("phone") or rec["phone"])[-10:]
 
-        h = int(hashlib.md5(f"{cid}-{name}".encode("utf-8")).hexdigest(), 16)
+        h = int(hashlib.md5(f"{cid}-{rec['name']}".encode("utf-8")).hexdigest(), 16)
         theme = THEMES[h % len(THEMES)]
         layout = LAYOUTS[(h // 7) % len(LAYOUTS)]
         imgs = CATEGORY_IMAGES[cat_key]
@@ -384,12 +408,44 @@ def main():
         gal_imgs = [imgs[(h + 1) % len(imgs)], imgs[(h + 2) % len(imgs)], imgs[(h + 3) % len(imgs)]]
 
         data = build_category_data(cat_key, name, short_area, h)
+        if ov.get("tagline"):
+            data["tagline"] = ov["tagline"]
+        if ov.get("hours"):
+            data["hours"] = ov["hours"]
+        if isinstance(ov.get("services"), list) and ov["services"]:
+            data["items"] = [
+                (s.get("group", "Custom"), s.get("title", "Service"), s.get("desc", ""), s.get("price", "On Enquiry"))
+                for s in ov["services"]
+            ]
+            groups = []
+            for grp, _, _, _ in data["items"]:
+                if grp not in groups:
+                    groups.append(grp)
+            data["filter_tabs"] = [("all", "All Services")] + [(g, g) for g in groups]
+            data["booking_options"] = [f"{t} ({p})" for _, t, _, p in data["items"]]
+
         name_esc = html.escape(name)
         tagline_esc = html.escape(data["tagline"])
         wa_msg = f"Hello {name}, I viewed your website demo on Jaipur Digital Agency and want details for {cat_display} in {short_area}."
         wa_url = f"https://wa.me/91{phone}?text={urllib.parse.quote(wa_msg)}"
         maps_url = f"https://maps.google.com/?q={urllib.parse.quote(name + ' ' + locality)}"
         pay_url = f"../payment_page.html?client={urllib.parse.quote(name)}&category={urllib.parse.quote(cat_display)}&amount=350"
+        admin_url = f"../../admin.html?client={cid}"
+
+        client_config = {
+            "id": cid,
+            "name": name,
+            "category": cat_display,
+            "locality": locality,
+            "phone": phone,
+            "hours": data["hours"],
+            "tagline": data["tagline"],
+            "services": [
+                {"group": grp, "title": title, "desc": desc, "price": price}
+                for grp, title, desc, price in data["items"]
+            ],
+        }
+        client_config_json = json.dumps(client_config, ensure_ascii=False).replace("</", "<\\/")
 
         trust_html = "".join(f'<span class="trust-pill">{html.escape(p)}</span>' for p in data["trust_pills"])
         tabs_html = "".join(
@@ -587,12 +643,12 @@ def main():
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">{name_esc}</a>
+      <a href="#" class="nav-brand" data-bind="name">{name_esc}</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="{admin_url}">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="{pay_url}" class="nav-pill">Activate ₹350</a>
       </div>
@@ -605,22 +661,22 @@ def main():
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>{html.escape(locality)}<br><a href="{maps_url}" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">{html.escape(locality)}</span><br><a href="{maps_url}" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 {phone}</strong><br><a href="{wa_url}" target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 {phone}</strong><br><a href="{wa_url}" data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>{html.escape(data['hours'])}<br>Category: <strong>{html.escape(cat_display)}</strong></p>
+        <p><span data-bind="hours">{html.escape(data['hours'])}</span><br>Category: <strong>{html.escape(cat_display)}</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured {html.escape(cat_display)} Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for {html.escape(short_area)}, Jaipur customers.</p>
+    <h2 class="section-title">Featured {html.escape(cat_display)} Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for {html.escape(short_area)}, Jaipur customers. <a href="{admin_url}#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs">{tabs_html}</div>
     <div class="offer-grid" id="offerGrid">{cards_html}</div>
     {data['extra_section']}
@@ -648,6 +704,10 @@ def main():
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\\-\\s]{{10,15}}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">{html.escape(data['booking_field_label'])}</label>
             <select id="custChoice">{options_html}</select>
           </div>
@@ -657,6 +717,9 @@ def main():
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 {html.escape(data['booking_btn'])}</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="{admin_url}" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback ({data['rating']}★ / {data['reviews']}+ Reviews)</h3>
@@ -678,33 +741,14 @@ def main():
     </div>
   </section>
 
-  <a href="{wa_url}" target="_blank" class="floating-wa" title="WhatsApp {name_esc}">💬</a>
+  <a href="{wa_url}" data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp {name_esc}">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 {name_esc} • {html.escape(locality)} • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">{name_esc}</span> • <span data-bind="locality">{html.escape(locality)}</span> • <a href="{admin_url}">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {{
-      btn.addEventListener('click', () => {{
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {{
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        }});
-      }});
-    }});
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {{
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = {json.dumps(name)};
-      const msg = `Hello ${{bizName}}, my name is ${{n}}. I want to enquire about "${{ch}}". Note: ${{note || 'Please call back'}}.`;
-      window.open(`https://wa.me/91{phone}?text=${{encodeURIComponent(msg)}}`, '_blank');
-    }});
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{client_config_json}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>
 """

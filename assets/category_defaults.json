@@ -1,0 +1,152 @@
+{
+  "Properties & Builders": {
+    "tagline": "JDA Approved Luxury Villas, 2/3 BHK Flats & Prime Residential Plots in Jaipur",
+    "hours": "Mon–Sun: 9:30 AM – 7:30 PM (Site Visits Open)",
+    "services": [
+      {
+        "group": "flats",
+        "title": "🏡 3 BHK Signature Residences",
+        "desc": "1450 sq.ft. • Modular Kitchen & Balconies in Jaipur",
+        "price": "₹46 Lakhs Onwards"
+      },
+      {
+        "group": "flats",
+        "title": "🏢 2 BHK Smart Homes",
+        "desc": "1080 sq.ft. • Ready-to-Move with Covered Stilt Parking",
+        "price": "₹32 Lakhs Onwards"
+      },
+      {
+        "group": "villas",
+        "title": "🏛️ Independent Duplex Villa",
+        "desc": "110 Sq.Yd. Plot • Private Lawn & Italian Marble Finish",
+        "price": "₹82 Lakhs Onwards"
+      },
+      {
+        "group": "plots",
+        "title": "📍 JDA Approved Corner Plot",
+        "desc": "125 Sq.Yd. • 40ft Road, Underground Electricity & Park Facing",
+        "price": "₹3200 / sq.ft."
+      }
+    ]
+  },
+  "Restaurant & Cafe": {
+    "tagline": "Authentic Rajasthani Royal Thali, Wood-Fired Pizzas & Fresh Cafe Brews in Jaipur",
+    "hours": "Daily: 11:00 AM – 11:30 PM",
+    "services": [
+      {
+        "group": "mains",
+        "title": "👑 Maharaja Rajasthani Thali",
+        "desc": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Missi Roti, Boondi Raita & Sweet",
+        "price": "₹320"
+      },
+      {
+        "group": "starters",
+        "title": "🧀 Tandoori Paneer Tikka Platter",
+        "desc": "Char-grilled cottage cheese cubes marinated in smoked spices with mint chutney",
+        "price": "₹249"
+      },
+      {
+        "group": "mains",
+        "title": "🍛 Special Kadai Paneer & Butter Naan Combo",
+        "desc": "Rich tomato-cashew gravy served hot with 2 garlic butter naans & jeera rice",
+        "price": "₹299"
+      },
+      {
+        "group": "beverages",
+        "title": "☕ Signature Hazelnut Cold Coffee & Brownie",
+        "desc": "Thick Belgian chocolate blend topped with choco chips + warm walnut brownie",
+        "price": "₹169"
+      }
+    ]
+  },
+  "Fitness & Gym": {
+    "tagline": "Imported Strength Machines, Fat Loss Transformations & Certified Coaches in Jaipur",
+    "hours": "Morning 5:30 AM – 11:00 AM | Evening 4:00 PM – 10:00 PM",
+    "services": [
+      {
+        "group": "plans",
+        "title": "🔥 Monthly Transformation Pass",
+        "desc": "Full gym floor access + cardio theater + general trainer support + locker",
+        "price": "₹1399 / Month"
+      },
+      {
+        "group": "plans",
+        "title": "🏆 Quarterly Pro Membership (Best Value)",
+        "desc": "90 Days unlimited access + BMI body scan + customized Indian diet chart",
+        "price": "₹3499 / 3 Months"
+      },
+      {
+        "group": "programs",
+        "title": "💪 Strength & Hypertrophy Zone",
+        "desc": "Olympic squat racks, calibrated plates, cable crossovers & biomechanical machines",
+        "price": "Included in Pass"
+      },
+      {
+        "group": "batches",
+        "title": "🧘 Morning Zumba, Yoga & HIIT Batch",
+        "desc": "High-energy 60-min group sessions for fat loss, stamina & core mobility",
+        "price": "6:30 AM & 6:30 PM"
+      }
+    ]
+  },
+  "Public School & Coaching": {
+    "tagline": "CBSE/RBSE Academic Excellence, IIT-JEE/NEET Foundation & Smart Classrooms in Jaipur",
+    "hours": "Office & Counseling: Mon–Sat, 8:00 AM – 4:00 PM",
+    "services": [
+      {
+        "group": "school",
+        "title": "📘 Primary & Middle Wing (Nursery – VIII)",
+        "desc": "Activity-based CBSE/RBSE curriculum, English fluency & Olympiad foundation",
+        "price": "Admissions Open"
+      },
+      {
+        "group": "school",
+        "title": "🎓 Senior Secondary (IX – XII Science & Commerce)",
+        "desc": "Board exam mastery with weekly OMR tests, practical labs & career counseling",
+        "price": "Merit Scholarships"
+      },
+      {
+        "group": "coaching",
+        "title": "🎯 IIT-JEE / NEET & SSC Foundation Batches",
+        "desc": "Small-batch personalized mentoring by senior Jaipur & Kota faculty + DPPs",
+        "price": "₹2200 / Month"
+      },
+      {
+        "group": "facilities",
+        "title": "💻 Coding, Spoken English & Computer Lab",
+        "desc": "Modern IT lab, robotics basics, personality development & public speaking clubs",
+        "price": "Included Activity"
+      }
+    ]
+  },
+  "Bangles & Handicrafts": {
+    "tagline": "Authentic Jaipur Handmade Lac Bangles, Bridal Suhag Chuda & Kundan Sets in Jaipur",
+    "hours": "Daily: 10:00 AM – 9:00 PM",
+    "services": [
+      {
+        "group": "bridal",
+        "title": "💍 Royal Bridal Suhag Chuda Set",
+        "desc": "Handcrafted maroon & gold lac chuda studded with AD stones & pearls (Sizes 2.2–2.8)",
+        "price": "₹1199"
+      },
+      {
+        "group": "lac",
+        "title": "🎨 Authentic Jaipur Lac Bangle Box (Set of 12)",
+        "desc": "Skin-safe natural lac bangles hand-painted with meenakari & mirror work",
+        "price": "₹299 / Set"
+      },
+      {
+        "group": "wholesale",
+        "title": "✨ Kundan Meenakari Bridal Choker & Bangle Combo",
+        "desc": "Statement wedding necklace, jhumkas & matching kadas in velvet gift box",
+        "price": "₹2299"
+      },
+      {
+        "group": "wholesale",
+        "title": "🎁 Wedding Mehndi & Return Gift Bulk Packs",
+        "desc": "25+ colorful lac/glass bangle gift pouches customized for sangeet favors",
+        "price": "Wholesale Factory Price"
+      }
+    ]
+  }
+}

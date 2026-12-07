@@ -151,12 +151,12 @@
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">Priya Properties &amp; Builders</a>
+      <a href="#" class="nav-brand" data-bind="name">Priya Properties &amp; Builders</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="../../admin.html?client=867">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="../payment_page.html?client=Priya%20Properties%20%26%20Builders&category=Properties%20%26%20Builders&amount=350" class="nav-pill">Activate ₹350</a>
       </div>
@@ -167,12 +167,12 @@
         <header class="hero hero-cinema" style="background-image: linear-gradient(120deg, rgba(15,23,42,0.74), rgba(15,23,42,0.42)), url('../../assets/images/properties/img_2.jpg');">
           <div class="hero-cinema-inner">
             <span class="hero-kicker">Properties &amp; Builders • Verified Jaipur Demo</span>
-            <h1>Priya Properties &amp; Builders</h1>
-            <p class="hero-tagline">Modern Gated Living, Spacious Apartments &amp; Turnkey Construction near C-Scheme</p>
+            <h1 data-bind="name">Priya Properties &amp; Builders</h1>
+            <p class="hero-tagline" data-bind="tagline">Modern Gated Living, Spacious Apartments &amp; Turnkey Construction near C-Scheme</p>
             <div class="trust-row"><span class="trust-pill">✓ RERA Registered</span><span class="trust-pill">✓ JDA Approved</span><span class="trust-pill">✓ 0% Brokerage</span><span class="trust-pill">★ 4.6 (226+ Families)</span></div>
             <div class="hero-cta">
-              <a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
-              <a href="tel:+918750338280" class="btn btn-light">📞 +91 8750338280</a>
+              <a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." data-bind-wa="1" target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
+              <a href="tel:+918750338280" data-bind-tel="short" class="btn btn-light">📞 +91 8750338280</a>
               <a href="#book-now" class="btn btn-accent">⚡ Quick Enquiry</a>
             </div>
           </div>
@@ -182,22 +182,22 @@
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>C-Scheme, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Priya%20Properties%20%26%20Builders%20C-Scheme%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">C-Scheme, Jaipur, Rajasthan</span><br><a href="https://maps.google.com/?q=Priya%20Properties%20%26%20Builders%20C-Scheme%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 8750338280</strong><br><a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 8750338280</strong><br><a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>Mon–Sun: 9:30 AM – 7:30 PM (Site Visits Open)<br>Category: <strong>Properties &amp; Builders</strong></p>
+        <p><span data-bind="hours">Mon–Sun: 9:30 AM – 7:30 PM (Site Visits Open)</span><br>Category: <strong>Properties &amp; Builders</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured Properties &amp; Builders Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for C-Scheme, Jaipur customers.</p>
+    <h2 class="section-title">Featured Properties &amp; Builders Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for C-Scheme, Jaipur customers. <a href="../../admin.html?client=867#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">All Properties</button><button type="button" class="ftab " data-filter="flats">2/3 BHK Flats</button><button type="button" class="ftab " data-filter="villas">Luxury Villas</button><button type="button" class="ftab " data-filter="plots">JDA Plots</button></div>
     <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="flats">
               <div class="offer-head">
@@ -269,6 +269,10 @@
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">Interested Property Type</label>
             <select id="custChoice"><option value="3 BHK Luxury Flat">3 BHK Luxury Flat</option><option value="2 BHK Smart Flat">2 BHK Smart Flat</option><option value="Independent Duplex Villa">Independent Duplex Villa</option><option value="JDA Approved Plot">JDA Approved Plot</option></select>
           </div>
@@ -278,6 +282,9 @@
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Schedule Free Site Visit on WhatsApp</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="../../admin.html?client=867" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.6★ / 226+ Reviews)</h3>
@@ -316,32 +323,13 @@
     </div>
   </section>
 
-  <a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." target="_blank" class="floating-wa" title="WhatsApp Priya Properties &amp; Builders">💬</a>
+  <a href="https://wa.me/918750338280?text=Hello%20Priya%20Properties%20%26%20Builders%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Properties%20%26%20Builders%20in%20C-Scheme." data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp Priya Properties &amp; Builders">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 Priya Properties &amp; Builders • C-Scheme, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">Priya Properties &amp; Builders</span> • <span data-bind="locality">C-Scheme, Jaipur, Rajasthan</span> • <a href="../../admin.html?client=867">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        });
-      });
-    });
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = "Priya Properties & Builders";
-      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
-      window.open(`https://wa.me/918750338280?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{"id": 867, "name": "Priya Properties & Builders", "category": "Properties & Builders", "locality": "C-Scheme, Jaipur, Rajasthan", "phone": "8750338280", "hours": "Mon–Sun: 9:30 AM – 7:30 PM (Site Visits Open)", "tagline": "Modern Gated Living, Spacious Apartments & Turnkey Construction near C-Scheme", "services": [{"group": "flats", "title": "🏡 3 BHK Signature Residences", "desc": "1690 sq.ft. • Modular Kitchen & Balconies in C-Scheme", "price": "₹48 Lakhs Onwards"}, {"group": "flats", "title": "🏢 2 BHK Smart Homes", "desc": "1200 sq.ft. • Ready-to-Move with Covered Stilt Parking", "price": "₹33 Lakhs Onwards"}, {"group": "villas", "title": "🏛️ Independent Duplex Villa", "desc": "140 Sq.Yd. Plot • Private Lawn & Italian Marble Finish", "price": "₹84 Lakhs Onwards"}, {"group": "plots", "title": "📍 JDA Approved Corner Plot", "desc": "150 Sq.Yd. • 40ft Road, Underground Electricity & Park Facing", "price": "₹3900 / sq.ft."}]}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>

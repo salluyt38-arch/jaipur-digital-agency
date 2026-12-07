@@ -151,12 +151,12 @@
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">Vikram Sharma Restaurant &amp; Cafe</a>
+      <a href="#" class="nav-brand" data-bind="name">Vikram Sharma Restaurant &amp; Cafe</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="../../admin.html?client=968">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="../payment_page.html?client=Vikram%20Sharma%20Restaurant%20%26%20Cafe&category=Restaurant%20%26%20Cafe&amount=350" class="nav-pill">Activate ₹350</a>
       </div>
@@ -168,11 +168,11 @@
       <div class="editorial-wrap">
         <div class="editorial-top">
           <span class="hero-kicker">Restaurant &amp; Cafe • Tonk Road, Jaipur</span>
-          <h1>Vikram Sharma Restaurant &amp; Cafe</h1>
-          <p class="hero-tagline">Pure Veg Family Dining, Rooftop Lounge &amp; Fast Home Delivery in Tonk Road, Jaipur</p>
+          <h1 data-bind="name">Vikram Sharma Restaurant &amp; Cafe</h1>
+          <p class="hero-tagline" data-bind="tagline">Pure Veg Family Dining, Rooftop Lounge &amp; Fast Home Delivery in Tonk Road, Jaipur</p>
           <div class="hero-cta" style="justify-content:center;">
-            <a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
-            <a href="tel:+917567086760" class="btn btn-light">📞 Call +91 7567086760</a>
+            <a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
+            <a href="tel:+917567086760" data-bind-tel="full" class="btn btn-light">📞 Call +91 7567086760</a>
             <a href="../payment_page.html?client=Vikram%20Sharma%20Restaurant%20%26%20Cafe&category=Restaurant%20%26%20Cafe&amount=350" class="btn btn-accent">🚀 Activate ₹350</a>
           </div>
         </div>
@@ -187,22 +187,22 @@
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>Tonk Road, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Vikram%20Sharma%20Restaurant%20%26%20Cafe%20Tonk%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">Tonk Road, Jaipur, Rajasthan</span><br><a href="https://maps.google.com/?q=Vikram%20Sharma%20Restaurant%20%26%20Cafe%20Tonk%20Road%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 7567086760</strong><br><a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 7567086760</strong><br><a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>Daily: 11:00 AM – 11:30 PM<br>Category: <strong>Restaurant &amp; Cafe</strong></p>
+        <p><span data-bind="hours">Daily: 11:00 AM – 11:30 PM</span><br>Category: <strong>Restaurant &amp; Cafe</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured Restaurant &amp; Cafe Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for Tonk Road, Jaipur customers.</p>
+    <h2 class="section-title">Featured Restaurant &amp; Cafe Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Tonk Road, Jaipur customers. <a href="../../admin.html?client=968#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">Full Menu</button><button type="button" class="ftab " data-filter="starters">Starters &amp; Snacks</button><button type="button" class="ftab " data-filter="mains">Royal Thali &amp; Mains</button><button type="button" class="ftab " data-filter="beverages">Cafe &amp; Desserts</button></div>
     <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="mains">
               <div class="offer-head">
@@ -274,6 +274,10 @@
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">Booking / Order Type</label>
             <select id="custChoice"><option value="Table for 2 Guests">Table for 2 Guests</option><option value="Family Table (4–6 Guests)">Family Table (4–6 Guests)</option><option value="Party Booking (10+ Guests)">Party Booking (10+ Guests)</option><option value="Home Delivery Enquiry">Home Delivery Enquiry</option></select>
           </div>
@@ -283,6 +287,9 @@
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Confirm Table / Order on WhatsApp</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="../../admin.html?client=968" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.8★ / 163+ Reviews)</h3>
@@ -321,32 +328,13 @@
     </div>
   </section>
 
-  <a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." target="_blank" class="floating-wa" title="WhatsApp Vikram Sharma Restaurant &amp; Cafe">💬</a>
+  <a href="https://wa.me/917567086760?text=Hello%20Vikram%20Sharma%20Restaurant%20%26%20Cafe%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Restaurant%20%26%20Cafe%20in%20Tonk%20Road." data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp Vikram Sharma Restaurant &amp; Cafe">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 Vikram Sharma Restaurant &amp; Cafe • Tonk Road, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">Vikram Sharma Restaurant &amp; Cafe</span> • <span data-bind="locality">Tonk Road, Jaipur, Rajasthan</span> • <a href="../../admin.html?client=968">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        });
-      });
-    });
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = "Vikram Sharma Restaurant & Cafe";
-      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
-      window.open(`https://wa.me/917567086760?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{"id": 968, "name": "Vikram Sharma Restaurant & Cafe", "category": "Restaurant & Cafe", "locality": "Tonk Road, Jaipur, Rajasthan", "phone": "7567086760", "hours": "Daily: 11:00 AM – 11:30 PM", "tagline": "Pure Veg Family Dining, Rooftop Lounge & Fast Home Delivery in Tonk Road, Jaipur", "services": [{"group": "mains", "title": "👑 Maharaja Rajasthani Thali", "desc": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Missi Roti, Boondi Raita & Sweet", "price": "₹410"}, {"group": "starters", "title": "🧀 Tandoori Paneer Tikka Platter", "desc": "Char-grilled cottage cheese cubes marinated in smoked spices with mint chutney", "price": "₹269"}, {"group": "mains", "title": "🍛 Special Kadai Paneer & Butter Naan Combo", "desc": "Rich tomato-cashew gravy served hot with 2 garlic butter naans & jeera rice", "price": "₹324"}, {"group": "beverages", "title": "☕ Signature Hazelnut Cold Coffee & Brownie", "desc": "Thick Belgian chocolate blend topped with choco chips + warm walnut brownie", "price": "₹214"}]}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>

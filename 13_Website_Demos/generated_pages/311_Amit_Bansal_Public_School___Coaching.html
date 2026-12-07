@@ -151,12 +151,12 @@
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">Amit Bansal Public School &amp; Coaching</a>
+      <a href="#" class="nav-brand" data-bind="name">Amit Bansal Public School &amp; Coaching</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="../../admin.html?client=311">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="../payment_page.html?client=Amit%20Bansal%20Public%20School%20%26%20Coaching&category=Public%20School%20%26%20Coaching&amount=350" class="nav-pill">Activate ₹350</a>
       </div>
@@ -168,11 +168,11 @@
       <div class="editorial-wrap">
         <div class="editorial-top">
           <span class="hero-kicker">Public School &amp; Coaching • Raja Park, Jaipur</span>
-          <h1>Amit Bansal Public School &amp; Coaching</h1>
-          <p class="hero-tagline">Shaping Future Leaders with Experienced Faculty, Digital Labs &amp; Mentorship in Raja Park</p>
+          <h1 data-bind="name">Amit Bansal Public School &amp; Coaching</h1>
+          <p class="hero-tagline" data-bind="tagline">Shaping Future Leaders with Experienced Faculty, Digital Labs &amp; Mentorship in Raja Park</p>
           <div class="hero-cta" style="justify-content:center;">
-            <a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
-            <a href="tel:+919774447579" class="btn btn-light">📞 Call +91 9774447579</a>
+            <a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Direct</a>
+            <a href="tel:+919774447579" data-bind-tel="full" class="btn btn-light">📞 Call +91 9774447579</a>
             <a href="../payment_page.html?client=Amit%20Bansal%20Public%20School%20%26%20Coaching&category=Public%20School%20%26%20Coaching&amount=350" class="btn btn-accent">🚀 Activate ₹350</a>
           </div>
         </div>
@@ -187,22 +187,22 @@
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>Raja Park, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Amit%20Bansal%20Public%20School%20%26%20Coaching%20Raja%20Park%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">Raja Park, Jaipur, Rajasthan</span><br><a href="https://maps.google.com/?q=Amit%20Bansal%20Public%20School%20%26%20Coaching%20Raja%20Park%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 9774447579</strong><br><a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 9774447579</strong><br><a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>Office &amp; Counseling: Mon–Sat, 8:00 AM – 4:00 PM<br>Category: <strong>Public School &amp; Coaching</strong></p>
+        <p><span data-bind="hours">Office &amp; Counseling: Mon–Sat, 8:00 AM – 4:00 PM</span><br>Category: <strong>Public School &amp; Coaching</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured Public School &amp; Coaching Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for Raja Park, Jaipur customers.</p>
+    <h2 class="section-title">Featured Public School &amp; Coaching Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Raja Park, Jaipur customers. <a href="../../admin.html?client=311#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">All Programs</button><button type="button" class="ftab " data-filter="school">School Wing (K–12)</button><button type="button" class="ftab " data-filter="coaching">JEE / NEET / Foundation</button><button type="button" class="ftab " data-filter="facilities">Campus &amp; Transport</button></div>
     <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="school">
               <div class="offer-head">
@@ -274,6 +274,10 @@
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">Class / Target Batch</label>
             <select id="custChoice"><option value="Nursery to Class 5">Nursery to Class 5</option><option value="Class 6 to Class 10 Foundation">Class 6 to Class 10 Foundation</option><option value="Class 11–12 Science / Commerce">Class 11–12 Science / Commerce</option><option value="IIT-JEE / NEET / Competitive Coaching">IIT-JEE / NEET / Competitive Coaching</option></select>
           </div>
@@ -283,6 +287,9 @@
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Enquire for Admission on WhatsApp</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="../../admin.html?client=311" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.7★ / 292+ Reviews)</h3>
@@ -321,32 +328,13 @@
     </div>
   </section>
 
-  <a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." target="_blank" class="floating-wa" title="WhatsApp Amit Bansal Public School &amp; Coaching">💬</a>
+  <a href="https://wa.me/919774447579?text=Hello%20Amit%20Bansal%20Public%20School%20%26%20Coaching%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Public%20School%20%26%20Coaching%20in%20Raja%20Park." data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp Amit Bansal Public School &amp; Coaching">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 Amit Bansal Public School &amp; Coaching • Raja Park, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">Amit Bansal Public School &amp; Coaching</span> • <span data-bind="locality">Raja Park, Jaipur, Rajasthan</span> • <a href="../../admin.html?client=311">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        });
-      });
-    });
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = "Amit Bansal Public School & Coaching";
-      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
-      window.open(`https://wa.me/919774447579?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{"id": 311, "name": "Amit Bansal Public School & Coaching", "category": "Public School & Coaching", "locality": "Raja Park, Jaipur, Rajasthan", "phone": "9774447579", "hours": "Office & Counseling: Mon–Sat, 8:00 AM – 4:00 PM", "tagline": "Shaping Future Leaders with Experienced Faculty, Digital Labs & Mentorship in Raja Park", "services": [{"group": "school", "title": "📘 Primary & Middle Wing (Nursery – VIII)", "desc": "Activity-based CBSE/RBSE curriculum, English fluency & Olympiad foundation", "price": "Admissions Open"}, {"group": "school", "title": "🎓 Senior Secondary (IX – XII Science & Commerce)", "desc": "Board exam mastery with weekly OMR tests, practical labs & career counseling", "price": "Merit Scholarships"}, {"group": "coaching", "title": "🎯 IIT-JEE / NEET & SSC Foundation Batches", "desc": "Small-batch personalized mentoring by senior Jaipur & Kota faculty + DPPs", "price": "₹2200 / Month"}, {"group": "facilities", "title": "💻 Coding, Spoken English & Computer Lab", "desc": "Modern IT lab, robotics basics, personality development & public speaking clubs", "price": "Included Activity"}]}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>

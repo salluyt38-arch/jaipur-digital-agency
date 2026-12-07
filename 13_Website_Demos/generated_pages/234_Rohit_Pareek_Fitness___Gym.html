@@ -151,12 +151,12 @@
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">Rohit Pareek Fitness &amp; Gym</a>
+      <a href="#" class="nav-brand" data-bind="name">Rohit Pareek Fitness &amp; Gym</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="../../admin.html?client=234">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="../payment_page.html?client=Rohit%20Pareek%20Fitness%20%26%20Gym&category=Fitness%20%26%20Gym&amount=350" class="nav-pill">Activate ₹350</a>
       </div>
@@ -168,12 +168,12 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <span class="hero-kicker">Fitness &amp; Gym • Mansarovar, Jaipur</span>
-              <h1>Rohit Pareek Fitness &amp; Gym</h1>
-              <p class="hero-tagline">Imported Strength Machines, Fat Loss Transformations &amp; Certified Coaches in Mansarovar</p>
+              <h1 data-bind="name">Rohit Pareek Fitness &amp; Gym</h1>
+              <p class="hero-tagline" data-bind="tagline">Imported Strength Machines, Fat Loss Transformations &amp; Certified Coaches in Mansarovar</p>
               <div class="trust-row"><span class="trust-pill">✓ Certified Male &amp; Female Coaches</span><span class="trust-pill">✓ Fully AC Floor</span><span class="trust-pill">✓ Free 1-Day Trial</span><span class="trust-pill">★ 4.7 (172+ Members)</span></div>
               <div class="hero-cta">
-                <a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
-                <a href="tel:+917766202207" class="btn btn-light">📞 Call +91 7766202207</a>
+                <a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
+                <a href="tel:+917766202207" data-bind-tel="full" class="btn btn-light">📞 Call +91 7766202207</a>
                 <a href="../payment_page.html?client=Rohit%20Pareek%20Fitness%20%26%20Gym&category=Fitness%20%26%20Gym&amount=350" class="btn btn-outline">₹350 Go-Live</a>
               </div>
             </div>
@@ -188,22 +188,22 @@
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>Mansarovar, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Rohit%20Pareek%20Fitness%20%26%20Gym%20Mansarovar%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">Mansarovar, Jaipur, Rajasthan</span><br><a href="https://maps.google.com/?q=Rohit%20Pareek%20Fitness%20%26%20Gym%20Mansarovar%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 7766202207</strong><br><a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 7766202207</strong><br><a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>Morning 5:30 AM – 11:00 AM | Evening 4:00 PM – 10:00 PM<br>Category: <strong>Fitness &amp; Gym</strong></p>
+        <p><span data-bind="hours">Morning 5:30 AM – 11:00 AM | Evening 4:00 PM – 10:00 PM</span><br>Category: <strong>Fitness &amp; Gym</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured Fitness &amp; Gym Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for Mansarovar, Jaipur customers.</p>
+    <h2 class="section-title">Featured Fitness &amp; Gym Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Mansarovar, Jaipur customers. <a href="../../admin.html?client=234#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">All Plans &amp; Programs</button><button type="button" class="ftab " data-filter="plans">Membership Plans</button><button type="button" class="ftab " data-filter="programs">Training Zones</button><button type="button" class="ftab " data-filter="batches">Batch Schedule</button></div>
     <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="plans">
               <div class="offer-head">
@@ -275,6 +275,10 @@
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">Fitness Goal</label>
             <select id="custChoice"><option value="Fat Loss &amp; Conditioning">Fat Loss &amp; Conditioning</option><option value="Muscle Gain &amp; Bodybuilding">Muscle Gain &amp; Bodybuilding</option><option value="Zumba / Yoga Group Batch">Zumba / Yoga Group Batch</option><option value="1-on-1 Personal Training">1-on-1 Personal Training</option></select>
           </div>
@@ -284,6 +288,9 @@
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Book Free Trial Pass on WhatsApp</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="../../admin.html?client=234" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.7★ / 172+ Reviews)</h3>
@@ -322,32 +329,13 @@
     </div>
   </section>
 
-  <a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." target="_blank" class="floating-wa" title="WhatsApp Rohit Pareek Fitness &amp; Gym">💬</a>
+  <a href="https://wa.me/917766202207?text=Hello%20Rohit%20Pareek%20Fitness%20%26%20Gym%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Fitness%20%26%20Gym%20in%20Mansarovar." data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp Rohit Pareek Fitness &amp; Gym">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 Rohit Pareek Fitness &amp; Gym • Mansarovar, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">Rohit Pareek Fitness &amp; Gym</span> • <span data-bind="locality">Mansarovar, Jaipur, Rajasthan</span> • <a href="../../admin.html?client=234">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        });
-      });
-    });
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = "Rohit Pareek Fitness & Gym";
-      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
-      window.open(`https://wa.me/917766202207?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{"id": 234, "name": "Rohit Pareek Fitness & Gym", "category": "Fitness & Gym", "locality": "Mansarovar, Jaipur, Rajasthan", "phone": "7766202207", "hours": "Morning 5:30 AM – 11:00 AM | Evening 4:00 PM – 10:00 PM", "tagline": "Imported Strength Machines, Fat Loss Transformations & Certified Coaches in Mansarovar", "services": [{"group": "plans", "title": "🔥 Monthly Transformation Pass", "desc": "Full gym floor access + cardio theater + general trainer support + locker", "price": "₹1399 / Month"}, {"group": "plans", "title": "🏆 Quarterly Pro Membership (Best Value)", "desc": "90 Days unlimited access + BMI body scan + customized Indian diet chart", "price": "₹3499 / 3 Months"}, {"group": "programs", "title": "💪 Strength & Hypertrophy Zone", "desc": "Olympic squat racks, calibrated plates, cable crossovers & biomechanical machines", "price": "Included in Pass"}, {"group": "batches", "title": "🧘 Morning Zumba, Yoga & HIIT Batch", "desc": "High-energy 60-min group sessions for fat loss, stamina & core mobility", "price": "6:30 AM & 6:30 PM"}]}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>

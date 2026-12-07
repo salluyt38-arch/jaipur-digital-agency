@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &amp; Leads Dashboard — Jaipur Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent2: #f59e0b;
+      --blue: #38bdf8;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.12rem; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--accent); color: #022c22; border-color: var(--accent); }
+    .btn-amber { background: var(--accent2); color: #0f172a; border-color: var(--accent2); }
+    .btn-blue { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+    .wrap { max-width: 1280px; margin: 24px auto 60px; padding: 0 20px; }
+
+    .scope-banner {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi span { font-size: 0.82rem; color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.7rem; font-weight: 800; color: #fff; }
+    .kpi small { font-size: 0.78rem; color: var(--accent); display: block; margin-top: 2px; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .controls-group { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .table-wrap { overflow-x: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-new { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .b-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .b-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .service-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.8fr auto;
+      gap: 10px;
+      align-items: start;
+    }
+    .service-row textarea { grid-column: 1 / -1; min-height: 60px; resize: vertical; }
+    @media (max-width: 780px) {
+      .service-row { grid-template-columns: 1fr; }
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #022c22;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: none;
+      z-index: 80;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px;
+    }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; width: 100%; max-width: 480px;
+    }
+    .pag { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="admin.html" class="brand"><span class="dot"></span> Jaipur Digital Agency — Admin &amp; Leads CRM</a>
+      <div class="top-actions">
+        <a href="index.html" class="btn">← 1,000 Client Showcase</a>
+        <button type="button" class="btn btn-primary" onclick="openLeadModal()">+ Add Manual Lead</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="scopeBanner" class="scope-banner">
+      <div>
+        <div style="font-size:0.78rem;color:#6ee7b7;font-weight:700;">CLIENT ADMIN PORTAL ACTIVE</div>
+        <h2 id="scopeTitle" style="font-size:1.3rem;">Client #1</h2>
+        <div id="scopeMeta" style="font-size:0.86rem;color:#cbd5e1;"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="scopeSiteLink" href="#" target="_blank" class="btn btn-blue">Open Live Website ↗</a>
+        <button type="button" class="btn btn-amber" onclick="switchTab('services')">Edit Proper Services ✎</button>
+        <a href="admin.html" class="btn">Switch to All 1,000 Clients</a>
+      </div>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span>Captured Leads</span><strong id="kpiLeads">0</strong><small id="kpiLeadsSub">All sources</small></div>
+      <div class="kpi"><span>New / Uncontacted</span><strong id="kpiNew">0</strong><small>Action required</small></div>
+      <div class="kpi"><span>Converted Customers</span><strong id="kpiConverted">0</strong><small>Lead pipeline wins</small></div>
+      <div class="kpi"><span>Custom Services Set</span><strong id="kpiCustom">0</strong><small>Personalized client sites</small></div>
+      <div class="kpi"><span>Paid ₹350 Websites</span><strong id="kpiPaid">0</strong><small id="kpiRev">₹0 collected</small></div>
+    </section>
+
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="leads">📥 Leads Inbox &amp; CRM</button>
+      <button type="button" class="tab-btn" data-tab="services">🛠️ Client Services Editor</button>
+      <button type="button" class="tab-btn" data-tab="clients">🏢 All 1,000 Clients &amp; Outreach</button>
+      <button type="button" class="tab-btn" data-tab="settings">⚙️ Webhook / Google Sheets &amp; Backup</button>
+    </div>
+
+    <!-- TAB 1: LEADS CRM -->
+    <section id="tab-leads" class="tab-panel active">
+      <div class="panel">
+        <div class="toolbar">
+          <div class="controls-group">
+            <input id="leadSearch" type="search" placeholder="Search customer name, phone, service, or client..." style="min-width:250px;flex:1;" />
+            <select id="leadStatusFilter">
+              <option value="All">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Converted">Converted</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <select id="leadCatFilter">
+              <option value="All">All Categories</option>
+              <option value="Properties & Builders">Properties &amp; Builders</option>
+              <option value="Restaurant & Cafe">Restaurant &amp; Cafe</option>
+              <option value="Fitness & Gym">Fitness &amp; Gym</option>
+              <option value="Public School & Coaching">Public School &amp; Coaching</option>
+              <option value="Bangles & Handicrafts">Bangles &amp; Handicrafts</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="seedSampleLead()">+ Test Sample Lead</button>
+            <button type="button" class="btn btn-amber" onclick="exportLeadsCSV()">⬇ Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Client Business</th>
+                <th>Service Requested</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+        <div id="leadsEmpty" style="text-align:center;padding:34px 12px;color:var(--muted);display:none;">
+          No leads captured yet for this filter. Any enquiry submitted on a client's website automatically lands here, or click <strong>+ Add Manual Lead</strong> / <strong>+ Test Sample Lead</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLIENT SERVICES EDITOR -->
+    <section id="tab-services" class="tab-panel">
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h3 style="font-size:1.15rem;">Configure Exact Client Services &amp; Profile</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Jo proper client ki real services &amp; prices hain woh yahan add/edit karein — Save karte hi us client ki website par wahi services live dikhengi.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="editorClientJump" type="text" placeholder="Client ID (1–1000) or name..." style="width:220px;" />
+            <button type="button" class="btn btn-blue" onclick="jumpToEditorClient()">Load Client</button>
+          </div>
+        </div>
+
+        <div id="editorHeader" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong id="edClientTitle" style="font-size:1.08rem;">Loading Client #1...</strong>
+            <div id="edClientSub" style="font-size:0.84rem;color:var(--muted);"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a id="edLiveLink" href="#" target="_blank" class="btn btn-blue">Open Client Website ↗</a>
+            <button type="button" class="btn btn-danger" onclick="resetClientOverride()">Reset Default</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="field"><label>Business Name</label><input id="edName" type="text" /></div>
+          <div class="field"><label>Phone / WhatsApp (10 digits)</label><input id="edPhone" type="text" /></div>
+          <div class="field"><label>Address / Jaipur Locality</label><input id="edLocality" type="text" /></div>
+          <div class="field"><label>Opening Hours</label><input id="edHours" type="text" /></div>
+          <div class="field" style="grid-column:1 / -1;"><label>Hero Tagline</label><input id="edTagline" type="text" /></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+          <h4 style="font-size:1rem;">Client Services Shown on Website</h4>
+          <button type="button" class="btn" onclick="addServiceRow()">+ Add Service Card</button>
+        </div>
+        <div id="servicesList"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button type="button" class="btn btn-primary" onclick="saveClientServices()">💾 Save &amp; Apply Live to Website</button>
+          <button type="button" class="btn btn-amber" onclick="downloadOverridesJSON()">⬇ Export client_overrides.json (Permanent Build)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL 1000 CLIENTS -->
+    <section id="tab-clients" class="tab-panel">
+      <div class="panel">
+        <div class="toolbar">
+          <div class="controls-group">
+            <input id="dirSearch" type="search" placeholder="Search 1,000 clients by ID, name, area, phone..." style="min-width:260px;flex:1;" />
+            <select id="dirCat">
+              <option value="All">All Categories (1,000)</option>
+              <option value="Properties & Builders">Properties &amp; Builders</option>
+              <option value="Restaurant & Cafe">Restaurant &amp; Cafe</option>
+              <option value="Fitness & Gym">Fitness &amp; Gym</option>
+              <option value="Public School & Coaching">Public School &amp; Coaching</option>
+              <option value="Bangles & Handicrafts">Bangles &amp; Handicrafts</option>
+            </select>
+          </div>
+          <span id="dirCount" style="color:var(--muted);font-size:0.86rem;"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Business Name &amp; Area</th>
+                <th>Category</th>
+                <th>Leads / Status</th>
+                <th>Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dirBody"></tbody>
+          </table>
+        </div>
+        <div id="dirPag" class="pag"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & WEBHOOK -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="panel">
+        <h3 style="margin-bottom:6px;">Google Sheets / Webhook Lead Sync (Optional)</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          By default, har client website se aane wale leads browser CRM aur WhatsApp par save hote hain. Agar aap sabhi devices ke leads ek centralized Google Sheet me bhi auto-save karna chahte hain, toh Google Apps Script Web App URL yahan paste karein:
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <input id="webhookInput" type="url" placeholder="https://script.google.com/macros/s/..../exec" style="flex:1;min-width:260px;" />
+          <button type="button" class="btn btn-primary" onclick="saveWebhook()">Save Webhook URL</button>
+        </div>
+
+        <details style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:20px;">
+          <summary style="cursor:pointer;font-weight:700;">View Free Google Sheets Apps Script Code (1-Minute Setup)</summary>
+          <pre style="margin-top:10px;white-space:pre-wrap;font-size:0.8rem;color:#93c5fd;">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.createdAt, d.clientId, d.clientName, d.category, d.customerName, d.customerPhone, d.interest, d.note, d.status]);
+  return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </details>
+
+        <h3 style="margin-bottom:10px;">Full Agency Data Backup</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber" onclick="exportFullBackup()">⬇ Download Full JSON Backup</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆ Restore Backup JSON
+            <input type="file" accept="application/json" style="display:none;" onchange="importFullBackup(this.files[0])" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANUAL LEAD MODAL -->
+  <div id="leadModal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Add New Lead</h3>
+        <button type="button" class="btn" onclick="closeLeadModal()">✕</button>
+      </div>
+      <form id="manualLeadForm">
+        <div class="field" style="margin-bottom:10px;">
+          <label>Client ID (1–1000)</label>
+          <input id="mlClientId" type="number" min="1" max="1000" required />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Customer Full Name</label>
+          <input id="mlName" type="text" required />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Customer Phone / WhatsApp</label>
+          <input id="mlPhone" type="tel" required />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Service Requested</label>
+          <input id="mlInterest" type="text" placeholder="e.g., 3 BHK Flat Site Visit" required />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Notes</label>
+          <input id="mlNote" type="text" placeholder="Call timing / budget..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Lead to CRM</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <script>
+    const LEADS_KEY = 'jda_leads_v1';
+    const OVERRIDES_KEY = 'jda_overrides_v1';
+    const PAID_KEY = 'jda_paid_v1';
+    const WEBHOOK_KEY = 'jda_webhook_url';
+    const BASE_LIVE_URL = 'https://salluyt38-arch.github.io/jaipur-digital-agency/';
+
+    let clients = [];
+    let catDefaults = {};
+    let scopedClientId = null;
+    let editorClientId = '1';
+    let dirPage = 1;
+
+    function readJSON(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } }
+    function writeJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    async function init() {
+      const [cRes, dRes] = await Promise.all([
+        fetch('./assets/clients.json'),
+        fetch('./assets/category_defaults.json')
+      ]);
+      clients = await cRes.json();
+      catDefaults = await dRes.json();
+
+      const params = new URLSearchParams(window.location.search);
+      const qClient = params.get('client');
+      if (qClient && clients.some(c => String(c.id) === String(qClient))) {
+        scopedClientId = String(qClient);
+        editorClientId = scopedClientId;
+        const cl = clients.find(c => String(c.id) === scopedClientId);
+        document.getElementById('scopeBanner').style.display = 'flex';
+        document.getElementById('scopeTitle').textContent = `${cl.name} (Client #${cl.id})`;
+        document.getElementById('scopeMeta').textContent = `${cl.category} • ${cl.locality} • +91 ${cl.phone}`;
+        document.getElementById('scopeSiteLink').href = cl.path;
+      }
+
+      document.getElementById('webhookInput').value = localStorage.getItem(WEBHOOK_KEY) || '';
+      if (window.location.hash === '#services') switchTab('services');
+
+      refreshAll();
+      loadEditorClient(editorClientId);
+    }
+
+    function refreshAll() {
+      renderKPIs();
+      renderLeads();
+      renderDirectory();
+    }
+
+    function renderKPIs() {
+      const allLeads = readJSON(LEADS_KEY, []);
+      const leads = scopedClientId ? allLeads.filter(l => String(l.clientId) === scopedClientId) : allLeads;
+      const overrides = readJSON(OVERRIDES_KEY, {});
+      const paid = readJSON(PAID_KEY, {});
+      const paidCount = Object.values(paid).filter(Boolean).length;
+
+      document.getElementById('kpiLeads').textContent = leads.length;
+      document.getElementById('kpiLeadsSub').textContent = scopedClientId ? 'This client only' : 'Across all 1,000 clients';
+      document.getElementById('kpiNew').textContent = leads.filter(l => l.status === 'New').length;
+      document.getElementById('kpiConverted').textContent = leads.filter(l => l.status === 'Converted').length;
+      document.getElementById('kpiCustom').textContent = Object.keys(overrides).length;
+      document.getElementById('kpiPaid').textContent = paidCount;
+      document.getElementById('kpiRev').textContent = `₹${(paidCount * 350).toLocaleString('en-IN')} collected`;
+    }
+
+    function renderLeads() {
+      const q = document.getElementById('leadSearch').value.trim().toLowerCase();
+      const st = document.getElementById('leadStatusFilter').value;
+      const cat = document.getElementById('leadCatFilter').value;
+      let leads = readJSON(LEADS_KEY, []);
+      if (scopedClientId) leads = leads.filter(l => String(l.clientId) === scopedClientId);
+      leads = leads.filter(l => {
+        if (st !== 'All' && l.status !== st) return false;
+        if (cat !== 'All' && l.category !== cat) return false;
+        if (q) {
+          const hay = `${l.customerName} ${l.customerPhone} ${l.clientName} ${l.interest} ${l.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const body = document.getElementById('leadsBody');
+      const empty = document.getElementById('leadsEmpty');
+      if (!leads.length) {
+        body.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      body.innerHTML = leads.map(l => {
+        const dt = l.createdAt ? new Date(l.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+        const cPhone = String(l.customerPhone || '').replace(/\D/g, '').slice(-10);
+        const waFollow = `https://wa.me/91${cPhone}?text=${encodeURIComponent(`Namaste ${l.customerName}, thank you for enquiring at ${l.clientName} regarding "${l.interest}". How may we assist you?`)}`;
+        return `<tr>
+          <td>${esc(dt)}</td>
+          <td><strong>${esc(l.customerName)}</strong><br><a href="tel:${esc(l.customerPhone)}" style="color:var(--blue);text-decoration:none;">📞 ${esc(l.customerPhone)}</a></td>
+          <td><a href="admin.html?client=${esc(l.clientId)}" style="color:#fff;font-weight:700;text-decoration:none;">#${esc(l.clientId)} ${esc(l.clientName)}</a><br><span style="color:var(--muted);font-size:0.78rem;">${esc(l.category)}</span></td>
+          <td><strong>${esc(l.interest)}</strong><br><span style="color:var(--muted);font-size:0.8rem;">${esc(l.note)}</span></td>
+          <td>
+            <select onchange="updateLeadStatus('${esc(l.id)}', this.value)" style="padding:5px 8px;font-size:0.82rem;">
+              ${['New', 'Contacted', 'Converted', 'Closed'].map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            ${cPhone.length >= 10 ? `<a href="${waFollow}" target="_blank" class="btn btn-primary" style="padding:5px 9px;font-size:0.78rem;">WhatsApp</a>` : ''}
+            <button type="button" class="btn btn-danger" style="padding:5px 9px;font-size:0.78rem;" onclick="deleteLead('${esc(l.id)}')">✕</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    window.updateLeadStatus = function (id, status) {
+      const leads = readJSON(LEADS_KEY, []);
+      const idx = leads.findIndex(l => l.id === id);
+      if (idx >= 0) {
+        leads[idx].status = status;
+        writeJSON(LEADS_KEY, leads);
+        refreshAll();
+        toast('Lead status updated');
+      }
+    };
+
+    window.deleteLead = function (id) {
+      const leads = readJSON(LEADS_KEY, []).filter(l => l.id !== id);
+      writeJSON(LEADS_KEY, leads);
+      refreshAll();
+      toast('Lead deleted');
+    };
+
+    window.seedSampleLead = function () {
+      const targetId = scopedClientId || '1';
+      const cl = clients.find(c => String(c.id) === targetId) || clients[0];
+      const leads = readJSON(LEADS_KEY, []);
+      leads.unshift({
+        id: 'LD-' + Date.now(),
+        clientId: String(cl.id),
+        clientName: cl.name,
+        category: cl.category,
+        locality: cl.locality,
+        clientPhone: cl.phone,
+        customerName: 'Aarav Sharma (Demo Lead)',
+        customerPhone: '9829012345',
+        interest: (catDefaults[cl.category]?.services?.[0]?.title) || cl.category,
+        note: 'Interested in pricing & availability today evening',
+        status: 'New',
+        createdAt: new Date().toISOString()
+      });
+      writeJSON(LEADS_KEY, leads);
+      refreshAll();
+      toast('Sample lead added to CRM');
+    };
+
+    window.exportLeadsCSV = function () {
+      const leads = readJSON(LEADS_KEY, []);
+      const filtered = scopedClientId ? leads.filter(l => String(l.clientId) === scopedClientId) : leads;
+      const headers = ['LeadID', 'Date', 'ClientID', 'ClientName', 'Category', 'CustomerName', 'CustomerPhone', 'Service', 'Note', 'Status'];
+      const rows = [headers.join(',')];
+      for (const l of filtered) {
+        const vals = [l.id, l.createdAt, l.clientId, l.clientName, l.category, l.customerName, l.customerPhone, l.interest, l.note, l.status]
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`);
+        rows.push(vals.join(','));
+      }
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = scopedClientId ? `client_${scopedClientId}_leads.csv` : 'jaipur_agency_all_leads.csv';
+      a.click();
+    };
+
+    // --- SERVICES EDITOR ---
+    function loadEditorClient(id) {
+      const cl = clients.find(c => String(c.id) === String(id)) || clients[0];
+      if (!cl) return;
+      editorClientId = String(cl.id);
+      const ov = readJSON(OVERRIDES_KEY, {})[editorClientId] || {};
+      const def = catDefaults[cl.category] || { tagline: '', hours: '9:00 AM – 9:00 PM', services: [] };
+
+      document.getElementById('edClientTitle').textContent = `#${cl.id} — ${ov.name || cl.name}`;
+      document.getElementById('edClientSub').textContent = `${cl.category} • ${ov.locality || cl.locality}`;
+      document.getElementById('edLiveLink').href = cl.path;
+
+      document.getElementById('edName').value = ov.name || cl.name;
+      document.getElementById('edPhone').value = ov.phone || cl.phone;
+      document.getElementById('edLocality').value = ov.locality || cl.locality;
+      document.getElementById('edHours').value = ov.hours || def.hours;
+      document.getElementById('edTagline').value = ov.tagline || def.tagline;
+
+      const list = (Array.isArray(ov.services) && ov.services.length) ? ov.services : def.services;
+      renderServiceRows(list);
+    }
+
+    function renderServiceRows(list) {
+      const host = document.getElementById('servicesList');
+      host.innerHTML = '';
+      list.forEach(s => addServiceRow(s));
+    }
+
+    window.addServiceRow = function (s = {}) {
+      const row = document.createElement('div');
+      row.className = 'service-row';
+      row.innerHTML = `
+        <div class="field"><label>Service Title</label><input type="text" class="srv-title" value="${esc(s.title || '')}" placeholder="e.g., 3BHK Flat or Bridal Lac Set" /></div>
+        <div class="field"><label>Filter Tab Group</label><input type="text" class="srv-group" value="${esc(s.group || 'Featured')}" placeholder="e.g., Bridal, Flats, Plans" /></div>
+        <div class="field"><label>Price / Badge</label><input type="text" class="srv-price" value="${esc(s.price || '')}" placeholder="e.g., ₹1,499" /></div>
+        <button type="button" class="btn btn-danger" style="margin-top:20px;" onclick="this.parentElement.remove()">Remove</button>
+        <textarea class="srv-desc" placeholder="Describe what this client actually offers...">${esc(s.desc || '')}</textarea>
+      `;
+      document.getElementById('servicesList').appendChild(row);
+    };
+
+    window.jumpToEditorClient = function () {
+      const q = document.getElementById('editorClientJump').value.trim().toLowerCase();
+      if (!q) return;
+      const found = clients.find(c => String(c.id) === q) || clients.find(c => c.name.toLowerCase().includes(q));
+      if (!found) { toast('Client not found'); return; }
+      loadEditorClient(found.id);
+      toast(`Loaded #${found.id} ${found.name}`);
+    };
+
+    window.saveClientServices = function () {
+      const rows = Array.from(document.querySelectorAll('#servicesList .service-row')).map(r => ({
+        title: r.querySelector('.srv-title').value.trim(),
+        group: r.querySelector('.srv-group').value.trim() || 'Featured',
+        price: r.querySelector('.srv-price').value.trim() || 'On Enquiry',
+        desc: r.querySelector('.srv-desc').value.trim()
+      })).filter(s => s.title);
+
+      if (!rows.length) { toast('Add at least 1 service card'); return; }
+
+      const overrides = readJSON(OVERRIDES_KEY, {});
+      overrides[editorClientId] = {
+        name: document.getElementById('edName').value.trim(),
+        phone: document.getElementById('edPhone').value.trim(),
+        locality: document.getElementById('edLocality').value.trim(),
+        hours: document.getElementById('edHours').value.trim(),
+        tagline: document.getElementById('edTagline').value.trim(),
+        services: rows
+      };
+      writeJSON(OVERRIDES_KEY, overrides);
+      refreshAll();
+      toast('Saved! Custom services are live on client website');
+    };
+
+    window.resetClientOverride = function () {
+      const overrides = readJSON(OVERRIDES_KEY, {});
+      delete overrides[editorClientId];
+      writeJSON(OVERRIDES_KEY, overrides);
+      loadEditorClient(editorClientId);
+      refreshAll();
+      toast('Reset to default category services');
+    };
+
+    window.downloadOverridesJSON = function () {
+      const overrides = readJSON(OVERRIDES_KEY, {});
+      const blob = new Blob([JSON.stringify(overrides, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'client_overrides.json';
+      a.click();
+    };
+
+    // --- 1,000 CLIENTS DIRECTORY ---
+    function renderDirectory() {
+      const q = document.getElementById('dirSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('dirCat').value;
+      const leads = readJSON(LEADS_KEY, []);
+      const overrides = readJSON(OVERRIDES_KEY, {});
+      const paid = readJSON(PAID_KEY, {});
+
+      const leadCounts = {};
+      for (const l of leads) {
+        leadCounts[String(l.clientId)] = (leadCounts[String(l.clientId)] || 0) + 1;
+      }
+
+      const filtered = clients.filter(c => {
+        if (cat !== 'All' && c.category !== cat) return false;
+        if (q) {
+          const hay = `${c.id} ${c.name} ${c.locality} ${c.phone}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const per = 20;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / per));
+      if (dirPage > totalPages) dirPage = totalPages;
+      const slice = filtered.slice((dirPage - 1) * per, dirPage * per);
+      document.getElementById('dirCount').textContent = `${filtered.length} clients`;
+
+      document.getElementById('dirBody').innerHTML = slice.map(c => {
+        const cid = String(c.id);
+        const lc = leadCounts[cid] || 0;
+        const isCustom = Boolean(overrides[cid]);
+        const isPaid = Boolean(paid[cid]);
+        const liveUrl = BASE_LIVE_URL + c.path;
+        const pitchMsg = `Namaste ${c.name}, humne Jaipur Digital Agency ki taraf se aapke business ke liye ek custom mobile-friendly website demo banayi hai:\n${liveUrl}\n\nIsse permanently activate karne ka charge sirf ₹350 hai (UPI: sallus1s2s3@axl). Bataiye kya changes chahiye?`;
+        return `<tr>
+          <td><strong>#${cid}</strong></td>
+          <td><strong>${esc(c.name)}</strong><br><span style="color:var(--muted);font-size:0.8rem;">📍 ${esc(c.locality)} • 📞 +91 ${esc(c.phone)}</span></td>
+          <td>${esc(c.category)}</td>
+          <td>
+            <span class="badge ${lc > 0 ? 'b-new' : ''}">${lc} Leads</span>
+            ${isCustom ? '<span class="badge b-ok">Custom Services</span>' : ''}
+            <button type="button" class="badge ${isPaid ? 'b-ok' : 'b-warn'}" style="border:none;cursor:pointer;" onclick="togglePaid('${cid}')">${isPaid ? 'Paid ₹350 ✓' : 'Unpaid'}</button>
+          </td>
+          <td style="white-space:nowrap;">
+            <a href="${c.path}" target="_blank" class="btn" style="padding:5px 9px;font-size:0.78rem;">Site ↗</a>
+            <a href="admin.html?client=${cid}#services" class="btn btn-blue" style="padding:5px 9px;font-size:0.78rem;" onclick="setTimeout(()=>{loadEditorClient('${cid}');switchTab('services');},20)">Services</a>
+            <a href="admin.html?client=${cid}" class="btn" style="padding:5px 9px;font-size:0.78rem;">Leads</a>
+            <a href="https://wa.me/91${esc(c.phone)}?text=${encodeURIComponent(pitchMsg)}" target="_blank" class="btn btn-primary" style="padding:5px 9px;font-size:0.78rem;">Pitch ₹350</a>
+          </td>
+        </tr>`;
+      }).join('');
+
+      let btns = `<button class="btn" ${dirPage <= 1 ? 'disabled' : ''} onclick="dirGo(${dirPage - 1})">← Prev</button>`;
+      const s = Math.max(1, dirPage - 2), e = Math.min(totalPages, s + 4);
+      for (let p = s; p <= e; p++) {
+        btns += `<button class="btn ${p === dirPage ? 'btn-primary' : ''}" onclick="dirGo(${p})">${p}</button>`;
+      }
+      btns += `<button class="btn" ${dirPage >= totalPages ? 'disabled' : ''} onclick="dirGo(${dirPage + 1})">Next →</button>`;
+      document.getElementById('dirPag').innerHTML = btns;
+    }
+
+    window.dirGo = function (p) { dirPage = p; renderDirectory(); };
+    window.togglePaid = function (cid) {
+      const paid = readJSON(PAID_KEY, {});
+      paid[cid] = !paid[cid];
+      writeJSON(PAID_KEY, paid);
+      refreshAll();
+    };
+
+    // --- MANUAL LEAD MODAL & SETTINGS ---
+    window.openLeadModal = function () {
+      document.getElementById('mlClientId').value = scopedClientId || editorClientId || '1';
+      document.getElementById('leadModal').style.display = 'flex';
+    };
+    window.closeLeadModal = function () { document.getElementById('leadModal').style.display = 'none'; };
+
+    document.getElementById('manualLeadForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const cid = String(document.getElementById('mlClientId').value);
+      const cl = clients.find(c => String(c.id) === cid);
+      if (!cl) { toast('Invalid Client ID'); return; }
+      const leads = readJSON(LEADS_KEY, []);
+      leads.unshift({
+        id: 'LD-' + Date.now(),
+        clientId: cid,
+        clientName: cl.name,
+        category: cl.category,
+        locality: cl.locality,
+        clientPhone: cl.phone,
+        customerName: document.getElementById('mlName').value.trim(),
+        customerPhone: document.getElementById('mlPhone').value.trim(),
+        interest: document.getElementById('mlInterest').value.trim(),
+        note: document.getElementById('mlNote').value.trim() || 'Added in Admin CRM',
+        status: 'New',
+        createdAt: new Date().toISOString()
+      });
+      writeJSON(LEADS_KEY, leads);
+      closeLeadModal();
+      this.reset();
+      refreshAll();
+      toast('Lead added to CRM');
+    });
+
+    window.saveWebhook = function () {
+      localStorage.setItem(WEBHOOK_KEY, document.getElementById('webhookInput').value.trim());
+      toast('Webhook URL saved!');
+    };
+
+    window.exportFullBackup = function () {
+      const data = {
+        leads: readJSON(LEADS_KEY, []),
+        overrides: readJSON(OVERRIDES_KEY, {}),
+        paid: readJSON(PAID_KEY, {}),
+        webhook: localStorage.getItem(WEBHOOK_KEY) || ''
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jaipur_agency_backup.json';
+      a.click();
+    };
+
+    window.importFullBackup = function (file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.leads)) writeJSON(LEADS_KEY, data.leads);
+          if (data.overrides) writeJSON(OVERRIDES_KEY, data.overrides);
+          if (data.paid) writeJSON(PAID_KEY, data.paid);
+          if (typeof data.webhook === 'string') localStorage.setItem(WEBHOOK_KEY, data.webhook);
+          refreshAll();
+          loadEditorClient(editorClientId);
+          toast('Backup restored!');
+        } catch { toast('Invalid backup JSON'); }
+      };
+      reader.readAsText(file);
+    };
+
+    ['leadSearch', 'leadStatusFilter', 'leadCatFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderLeads);
+      document.getElementById(id).addEventListener('change', renderLeads);
+    });
+    document.getElementById('dirSearch').addEventListener('input', () => { dirPage = 1; renderDirectory(); });
+    document.getElementById('dirCat').addEventListener('change', () => { dirPage = 1; renderDirectory(); });
+
+    init();
+  </script>
+</body>
+</html>

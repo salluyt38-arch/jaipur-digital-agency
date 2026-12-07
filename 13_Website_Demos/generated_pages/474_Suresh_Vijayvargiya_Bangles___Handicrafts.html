@@ -151,12 +151,12 @@
 <body>
   <nav class="topnav">
     <div class="topnav-inner">
-      <a href="#" class="nav-brand">Suresh Vijayvargiya Bangles &amp; Handicrafts</a>
+      <a href="#" class="nav-brand" data-bind="name">Suresh Vijayvargiya Bangles &amp; Handicrafts</a>
       <div class="nav-links">
         <a href="#offerings">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#book-now">Enquiry</a>
-        <a href="#faq">FAQ</a>
+        <a href="../../admin.html?client=474">📊 Admin &amp; Leads</a>
         <a href="../../index.html">All Demos</a>
         <a href="../payment_page.html?client=Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts&category=Bangles%20%26%20Handicrafts&amount=350" class="nav-pill">Activate ₹350</a>
       </div>
@@ -168,12 +168,12 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <span class="hero-kicker">Bangles &amp; Handicrafts • Johari Bazar, Jaipur</span>
-              <h1>Suresh Vijayvargiya Bangles &amp; Handicrafts</h1>
-              <p class="hero-tagline">Heritage Artisan Craftsmanship — Retail &amp; Wholesale Bridal Jewelry at Johari Bazar, Jaipur</p>
+              <h1 data-bind="name">Suresh Vijayvargiya Bangles &amp; Handicrafts</h1>
+              <p class="hero-tagline" data-bind="tagline">Heritage Artisan Craftsmanship — Retail &amp; Wholesale Bridal Jewelry at Johari Bazar, Jaipur</p>
               <div class="trust-row"><span class="trust-pill">✓ 100% Authentic Jaipur Lac</span><span class="trust-pill">✓ Custom Bridal Sizing</span><span class="trust-pill">✓ Retail &amp; Wholesale</span><span class="trust-pill">★ 4.6 (241+ Brides)</span></div>
               <div class="hero-cta">
-                <a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
-                <a href="tel:+917493870166" class="btn btn-light">📞 Call +91 7493870166</a>
+                <a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." data-bind-wa="1" target="_blank" class="btn btn-wa">💬 WhatsApp Enquiry</a>
+                <a href="tel:+917493870166" data-bind-tel="full" class="btn btn-light">📞 Call +91 7493870166</a>
                 <a href="../payment_page.html?client=Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts&category=Bangles%20%26%20Handicrafts&amount=350" class="btn btn-outline">₹350 Go-Live</a>
               </div>
             </div>
@@ -188,22 +188,22 @@
     <div class="info-strip">
       <div class="info-tile">
         <h4>📍 Jaipur Address</h4>
-        <p>Johari Bazar, Jaipur, Rajasthan<br><a href="https://maps.google.com/?q=Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%20Johari%20Bazar%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
+        <p><span data-bind="locality">Johari Bazar, Jaipur, Rajasthan</span><br><a href="https://maps.google.com/?q=Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%20Johari%20Bazar%2C%20Jaipur%2C%20Rajasthan" target="_blank">Open Google Maps Directions →</a></p>
       </div>
       <div class="info-tile">
         <h4>📞 Direct Phone &amp; WhatsApp</h4>
-        <p><strong>+91 7493870166</strong><br><a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." target="_blank">Chat Directly on WhatsApp →</a></p>
+        <p><strong data-bind="phone">+91 7493870166</strong><br><a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." data-bind-wa="1" target="_blank">Chat Directly on WhatsApp →</a></p>
       </div>
       <div class="info-tile">
         <h4>⏰ Business Hours</h4>
-        <p>Daily: 10:00 AM – 9:00 PM<br>Category: <strong>Bangles &amp; Handicrafts</strong></p>
+        <p><span data-bind="hours">Daily: 10:00 AM – 9:00 PM</span><br>Category: <strong>Bangles &amp; Handicrafts</strong></p>
       </div>
     </div>
   </section>
 
   <section class="section" id="offerings">
-    <h2 class="section-title">Featured Bangles &amp; Handicrafts Offerings</h2>
-    <p class="section-sub">Tailored services &amp; transparent pricing for Johari Bazar, Jaipur customers.</p>
+    <h2 class="section-title">Featured Bangles &amp; Handicrafts Offerings <span id="customServiceBadge" style="display:none;font-size:0.75rem;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;vertical-align:middle;">Custom Verified</span></h2>
+    <p class="section-sub">Tailored services &amp; transparent pricing for Johari Bazar, Jaipur customers. <a href="../../admin.html?client=474#services" style="color:var(--primary);font-weight:700;text-decoration:none;">Edit Client Services ✎</a></p>
     <div class="filter-tabs" id="filterTabs"><button type="button" class="ftab active" data-filter="all">All Collections</button><button type="button" class="ftab " data-filter="bridal">Bridal Chuda</button><button type="button" class="ftab " data-filter="lac">Lac Bangles</button><button type="button" class="ftab " data-filter="wholesale">Kundan &amp; Wholesale</button></div>
     <div class="offer-grid" id="offerGrid"><article class="offer-card" data-group="bridal">
               <div class="offer-head">
@@ -275,6 +275,10 @@
             <input id="custName" type="text" placeholder="Enter your name" required />
           </div>
           <div class="field">
+            <label for="custPhone">Your Mobile / WhatsApp Number</label>
+            <input id="custPhone" type="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="field">
             <label for="custChoice">Select Bangle Size / Order Type</label>
             <select id="custChoice"><option value="Size 2.4 (Medium) - Bridal Chuda">Size 2.4 (Medium) - Bridal Chuda</option><option value="Size 2.6 (Standard) - Lac Set">Size 2.6 (Standard) - Lac Set</option><option value="Size 2.2 / 2.8 Custom Fit">Size 2.2 / 2.8 Custom Fit</option><option value="Bulk Wedding / Wholesale Order (20+ Sets)">Bulk Wedding / Wholesale Order (20+ Sets)</option></select>
           </div>
@@ -284,6 +288,9 @@
           </div>
           <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Send Custom Order on WhatsApp</button>
         </form>
+        <div id="leadConfirmBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:0.9rem;font-weight:700;">
+          ✓ Enquiry saved to Lead Dashboard! <a href="../../admin.html?client=474" style="color:#0f766e;text-decoration:underline;margin-left:6px;">Open Admin Leads ↗</a>
+        </div>
       </div>
       <div>
         <h3 class="section-title" style="font-size:1.6rem;">Verified Customer Feedback (4.6★ / 241+ Reviews)</h3>
@@ -322,32 +329,13 @@
     </div>
   </section>
 
-  <a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." target="_blank" class="floating-wa" title="WhatsApp Suresh Vijayvargiya Bangles &amp; Handicrafts">💬</a>
+  <a href="https://wa.me/917493870166?text=Hello%20Suresh%20Vijayvargiya%20Bangles%20%26%20Handicrafts%2C%20I%20viewed%20your%20website%20demo%20on%20Jaipur%20Digital%20Agency%20and%20want%20details%20for%20Bangles%20%26%20Handicrafts%20in%20Johari%20Bazar." data-bind-wa="1" target="_blank" class="floating-wa" title="WhatsApp Suresh Vijayvargiya Bangles &amp; Handicrafts">💬</a>
 
   <footer class="site-footer">
-    &copy; 2026 Suresh Vijayvargiya Bangles &amp; Handicrafts • Johari Bazar, Jaipur, Rajasthan • Built by <a href="../../index.html">Jaipur Digital Agency</a>
+    &copy; 2026 <span data-bind="name">Suresh Vijayvargiya Bangles &amp; Handicrafts</span> • <span data-bind="locality">Johari Bazar, Jaipur, Rajasthan</span> • <a href="../../admin.html?client=474">Client Admin Panel</a> • Built by <a href="../../index.html">Jaipur Digital Agency</a>
   </footer>
 
-  <script>
-    document.querySelectorAll('.ftab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.offer-card').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.group === f) ? 'flex' : 'none';
-        });
-      });
-    });
-    document.getElementById('waBookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const n = document.getElementById('custName').value.trim();
-      const ch = document.getElementById('custChoice').value;
-      const note = document.getElementById('custNote').value.trim();
-      const bizName = "Suresh Vijayvargiya Bangles & Handicrafts";
-      const msg = `Hello ${bizName}, my name is ${n}. I want to enquire about "${ch}". Note: ${note || 'Please call back'}.`;
-      window.open(`https://wa.me/917493870166?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-  </script>
+  <script id="clientDefaultConfig" type="application/json">{"id": 474, "name": "Suresh Vijayvargiya Bangles & Handicrafts", "category": "Bangles & Handicrafts", "locality": "Johari Bazar, Jaipur, Rajasthan", "phone": "7493870166", "hours": "Daily: 10:00 AM – 9:00 PM", "tagline": "Heritage Artisan Craftsmanship — Retail & Wholesale Bridal Jewelry at Johari Bazar, Jaipur", "services": [{"group": "bridal", "title": "💍 Royal Bridal Suhag Chuda Set", "desc": "Handcrafted maroon & gold lac chuda studded with AD stones & pearls (Sizes 2.2–2.8)", "price": "₹1349"}, {"group": "lac", "title": "🎨 Authentic Jaipur Lac Bangle Box (Set of 12)", "desc": "Skin-safe natural lac bangles hand-painted with meenakari & mirror work", "price": "₹349 / Set"}, {"group": "wholesale", "title": "✨ Kundan Meenakari Bridal Choker & Bangle Combo", "desc": "Statement wedding necklace, jhumkas & matching kadas in velvet gift box", "price": "₹2499"}, {"group": "wholesale", "title": "🎁 Wedding Mehndi & Return Gift Bulk Packs", "desc": "25+ colorful lac/glass bangle gift pouches customized for sangeet favors", "price": "Wholesale Factory Price"}]}</script>
+  <script src="../../assets/js/agency-runtime.js"></script>
 </body>
 </html>

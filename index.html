@@ -310,8 +310,18 @@
     .card-actions {
       margin-top: auto;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+    }
+    .btn-admin {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 10px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
     }
     .btn-demo {
       text-align: center;
@@ -375,6 +385,7 @@
       <a href="#" class="brand"><span class="brand-dot"></span> Jaipur Digital Agency</a>
       <div class="nav-right">
         <span class="upi-chip">UPI: sallus1s2s3@axl</span>
+        <a href="admin.html" class="nav-cta" style="background:#10b981;color:#022c22;">📊 Admin &amp; Leads</a>
         <a href="13_Website_Demos/payment_page.html?client=Jaipur%20Business%20Website&amount=350" class="nav-cta">Activate @ ₹350</a>
       </div>
     </div>
@@ -502,24 +513,31 @@
         `Showing ${filtered.length === 0 ? 0 : start + 1}–${Math.min(start + PER_PAGE, filtered.length)} of ${filtered.length} client demos`;
 
       const grid = document.getElementById('cardsGrid');
+      let ovMap = {};
+      try { ovMap = JSON.parse(localStorage.getItem('jda_overrides_v1') || '{}'); } catch {}
       grid.innerHTML = slice.map(c => {
-        const payHref = `13_Website_Demos/payment_page.html?client=${encodeURIComponent(c.name)}&category=${encodeURIComponent(c.category)}&amount=350`;
+        const ov = ovMap[String(c.id)] || {};
+        const dName = ov.name || c.name;
+        const dLoc = ov.locality || c.locality;
+        const dPhone = ov.phone || c.phone;
+        const payHref = `13_Website_Demos/payment_page.html?client=${encodeURIComponent(dName)}&category=${encodeURIComponent(c.category)}&amount=350`;
         return `
           <article class="card">
             <div class="thumb">
-              <img src="${c.image}" alt="${c.name}" loading="lazy" />
+              <img src="${c.image}" alt="${dName}" loading="lazy" />
               <span class="cat-pill">${c.category}</span>
               <span class="layout-pill">${c.layout || 'Custom UI'}</span>
             </div>
             <div class="card-body" style="border-top-color:${c.accent || '#0f766e'}">
-              <div class="card-id">DEMO #${c.id} • ${c.theme_name || 'Signature Theme'}</div>
-              <h3>${c.name}</h3>
+              <div class="card-id">DEMO #${c.id} • ${c.theme_name || 'Signature Theme'}${ov.services ? ' • Custom Services ✓' : ''}</div>
+              <h3>${dName}</h3>
               <div class="card-meta">
-                <span>📍 ${c.locality}</span>
-                <span>📞 +91 ${c.phone}</span>
+                <span>📍 ${dLoc}</span>
+                <span>📞 +91 ${dPhone}</span>
               </div>
               <div class="card-actions">
-                <a href="${c.path}" class="btn-demo">Open Live Demo →</a>
+                <a href="${c.path}" class="btn-demo">Open Demo →</a>
+                <a href="admin.html?client=${c.id}" class="btn-admin">Admin</a>
                 <a href="${payHref}" class="btn-pay">₹350</a>
               </div>
             </div>

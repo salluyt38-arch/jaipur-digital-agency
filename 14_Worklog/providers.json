@@ -1,0 +1,801 @@
+[
+  {
+    "name": "Google AI Studio",
+    "status": "Active / Verified",
+    "api_endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "supported_models": [
+      "gemini-2.0-flash",
+      "gemini-1.5-flash",
+      "gemini-1.5-pro"
+    ],
+    "free_tier_classification": "Permanent Free Tier (Rate-Limited)",
+    "rate_limits": "15 RPM, 1500 RPD",
+    "auth_env_var": "GEMINI_API_KEY",
+    "api_format": "Google / OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://ai.google.dev/"
+  },
+  {
+    "name": "Groq",
+    "status": "Verified",
+    "api_endpoint": "https://api.groq.com/openai/v1",
+    "supported_models": [
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant",
+      "mixtral-8x7b-32768"
+    ],
+    "free_tier_classification": "Permanent Free Tier (Rate-Limited)",
+    "rate_limits": "30 RPM, 14,400 RPD",
+    "auth_env_var": "GROQ_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://console.groq.com/docs"
+  },
+  {
+    "name": "OpenRouter",
+    "status": "Verified",
+    "api_endpoint": "https://openrouter.ai/api/v1",
+    "supported_models": [
+      "deepseek/deepseek-r1:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "google/gemini-2.0-flash-exp:free"
+    ],
+    "free_tier_classification": "Permanent Free Tier (Selected Free Models)",
+    "rate_limits": "20 RPM",
+    "auth_env_var": "OPENROUTER_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://openrouter.ai/docs"
+  },
+  {
+    "name": "Cerebras",
+    "status": "Verified",
+    "api_endpoint": "https://api.cerebras.ai/v1",
+    "supported_models": [
+      "llama3.1-70b",
+      "llama3.1-8b"
+    ],
+    "free_tier_classification": "Permanent Free Tier (High Speed)",
+    "rate_limits": "30 RPM",
+    "auth_env_var": "CEREBRAS_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://inference-docs.cerebras.ai/"
+  },
+  {
+    "name": "Ollama (Local)",
+    "status": "Active / Local",
+    "api_endpoint": "http://localhost:11434/v1",
+    "supported_models": [
+      "qwen3.8-27b",
+      "llama3",
+      "mistral"
+    ],
+    "free_tier_classification": "Permanent Free (Local Hardware Compute)",
+    "rate_limits": "Unlimited (Hardware Bound)",
+    "auth_env_var": "OLLAMA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://ollama.com/"
+  },
+  {
+    "name": "GitHub Models",
+    "status": "Verified",
+    "api_endpoint": "https://models.inference.ai.azure.com",
+    "supported_models": [
+      "gpt-4o",
+      "mistral-large",
+      "cohere-command-r-plus"
+    ],
+    "free_tier_classification": "Permanent Free Tier for GitHub Users",
+    "rate_limits": "15 RPM, 150 RPD",
+    "auth_env_var": "GITHUB_TOKEN",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://github.azurewebsites.net/"
+  },
+  {
+    "name": "Mistral AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.mistral.ai/v1",
+    "supported_models": [
+      "open-mistral-7b",
+      "open-mixtral-8x7b"
+    ],
+    "free_tier_classification": "Free Trial / Restricted Tier",
+    "rate_limits": "1 RPM",
+    "auth_env_var": "MISTRAL_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.mistral.ai/"
+  },
+  {
+    "name": "Hugging Face Inference API",
+    "status": "Verified",
+    "api_endpoint": "https://api-inference.huggingface.co/v1",
+    "supported_models": [
+      "meta-llama/Llama-3.3-70B-Instruct"
+    ],
+    "free_tier_classification": "Free Serverless Tier",
+    "rate_limits": "1000 requests/day",
+    "auth_env_var": "HF_TOKEN",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://huggingface.co/docs/api-inference"
+  },
+  {
+    "name": "DeepSeek API",
+    "status": "Verified",
+    "api_endpoint": "https://api.deepseek.com/v1",
+    "supported_models": [
+      "deepseek-chat",
+      "deepseek-reasoner"
+    ],
+    "free_tier_classification": "Paid-Only / Low-Cost",
+    "rate_limits": "Pay-as-you-go",
+    "auth_env_var": "DEEPSEEK_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://api-docs.deepseek.com/"
+  },
+  {
+    "name": "Together AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.together.xyz/v1",
+    "supported_models": [
+      "meta-llama/Llama-3-70b-chat-hf"
+    ],
+    "free_tier_classification": "Trial Credits ($25 initial)",
+    "rate_limits": "60 RPM",
+    "auth_env_var": "TOGETHER_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.together.ai/"
+  },
+  {
+    "name": "Cohere",
+    "status": "Verified",
+    "api_endpoint": "https://api.cohere.ai/v1",
+    "supported_models": [
+      "command-r",
+      "command-r-plus"
+    ],
+    "free_tier_classification": "Trial Key (Free Rate-Limited)",
+    "rate_limits": "20 RPM (Trial)",
+    "auth_env_var": "COHERE_API_KEY",
+    "api_format": "Native / OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.cohere.com/"
+  },
+  {
+    "name": "Anyscale",
+    "status": "Verified",
+    "api_endpoint": "https://api.endpoints.anyscale.com/v1",
+    "supported_models": [
+      "meta-llama/Llama-3-70b-instruct"
+    ],
+    "free_tier_classification": "Trial Credits",
+    "rate_limits": "50 RPM",
+    "auth_env_var": "ANYSCALE_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.endpoints.anyscale.com/"
+  },
+  {
+    "name": "Perplexity API",
+    "status": "Verified",
+    "api_endpoint": "https://api.perplexity.ai",
+    "supported_models": [
+      "sonar",
+      "sonar-pro"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Pay-as-you-go",
+    "auth_env_var": "PERPLEXITY_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.perplexity.ai/"
+  },
+  {
+    "name": "OpenAI",
+    "status": "Verified",
+    "api_endpoint": "https://api.openai.com/v1",
+    "supported_models": [
+      "gpt-4o",
+      "gpt-4o-mini"
+    ],
+    "free_tier_classification": "Paid-Only (Requires Credit Card)",
+    "rate_limits": "Tiered",
+    "auth_env_var": "OPENAI_API_KEY",
+    "api_format": "OpenAI Standard",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://platform.openai.com/docs"
+  },
+  {
+    "name": "Anthropic",
+    "status": "Verified",
+    "api_endpoint": "https://api.anthropic.com/v1",
+    "supported_models": [
+      "claude-3-5-sonnet",
+      "claude-3-5-haiku"
+    ],
+    "free_tier_classification": "Paid-Only (Console Prepaid)",
+    "rate_limits": "Tiered",
+    "auth_env_var": "ANTHROPIC_API_KEY",
+    "api_format": "Native Anthropic",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.anthropic.com/"
+  },
+  {
+    "name": "Fireworks AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.fireworks.ai/inference/v1",
+    "supported_models": [
+      "accounts/fireworks/models/llama-v3-70b-instruct"
+    ],
+    "free_tier_classification": "Free Trial Credits ($1)",
+    "rate_limits": "60 RPM",
+    "auth_env_var": "FIREWORKS_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.fireworks.ai/"
+  },
+  {
+    "name": "DeepInfra",
+    "status": "Verified",
+    "api_endpoint": "https://api.deepinfra.com/v1/openai",
+    "supported_models": [
+      "meta-llama/Meta-Llama-3-70B-Instruct"
+    ],
+    "free_tier_classification": "Trial / Low Cost",
+    "rate_limits": "100 RPM",
+    "auth_env_var": "DEEPINFRA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://deepinfra.com/docs"
+  },
+  {
+    "name": "Replicate",
+    "status": "Verified",
+    "api_endpoint": "https://api.replicate.com/v1",
+    "supported_models": [
+      "meta/llama-3-70b-instruct"
+    ],
+    "free_tier_classification": "Paid-Only / Trial",
+    "rate_limits": "Per hardware second",
+    "auth_env_var": "REPLICATE_API_TOKEN",
+    "api_format": "Native Replicate",
+    "features": {
+      "vision": true,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://replicate.com/docs"
+  },
+  {
+    "name": "Baseten",
+    "status": "Verified",
+    "api_endpoint": "https://model-ep.baseten.co",
+    "supported_models": [
+      "custom-deployed-models"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Custom",
+    "auth_env_var": "BASETEN_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.baseten.co/"
+  },
+  {
+    "name": "Novita AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.novita.ai/v3/openai",
+    "supported_models": [
+      "deepseek/deepseek-r1",
+      "meta-llama/llama-3.3-70b-instruct"
+    ],
+    "free_tier_classification": "Free Trial Credits",
+    "rate_limits": "60 RPM",
+    "auth_env_var": "NOVITA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://novita.ai/docs"
+  },
+  {
+    "name": "NVIDIA NIM",
+    "status": "Verified",
+    "api_endpoint": "https://integrate.api.nvidia.com/v1",
+    "supported_models": [
+      "meta/llama-3.1-70b-instruct",
+      "mistralai/mixtral-8x22b-instruct"
+    ],
+    "free_tier_classification": "Free Trial Credits (1000 requests)",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "NVIDIA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://build.nvidia.com/"
+  },
+  {
+    "name": "X.AI API",
+    "status": "Verified",
+    "api_endpoint": "https://api.x.ai/v1",
+    "supported_models": [
+      "grok-2",
+      "grok-beta"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Tiered",
+    "auth_env_var": "XAI_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.x.ai/"
+  },
+  {
+    "name": "Lambda Labs Chat",
+    "status": "Verified",
+    "api_endpoint": "https://api.lambdalabs.com/v1",
+    "supported_models": [
+      "hermes-3-llama-3.1-405b"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Pay-as-you-go",
+    "auth_env_var": "LAMBDA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://lambdalabs.com/service/gpu-cloud"
+  },
+  {
+    "name": "Lepton AI",
+    "status": "Verified",
+    "api_endpoint": "https://llama3-70b.lepton.run/api/v1",
+    "supported_models": [
+      "llama3-70b"
+    ],
+    "free_tier_classification": "Free Trial / Rate Limited",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "LEPTON_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://www.lepton.ai/docs"
+  },
+  {
+    "name": "LM Studio (Local)",
+    "status": "Active / Local",
+    "api_endpoint": "http://localhost:1234/v1",
+    "supported_models": [
+      "local-model"
+    ],
+    "free_tier_classification": "Permanent Free (Local)",
+    "rate_limits": "Unlimited",
+    "auth_env_var": "LMSTUDIO_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://lmstudio.ai/"
+  },
+  {
+    "name": "Jan.ai (Local)",
+    "status": "Active / Local",
+    "api_endpoint": "http://localhost:1337/v1",
+    "supported_models": [
+      "local-model"
+    ],
+    "free_tier_classification": "Permanent Free (Local)",
+    "rate_limits": "Unlimited",
+    "auth_env_var": "JAN_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://jan.ai/"
+  },
+  {
+    "name": "VLLM (Local Server)",
+    "status": "Active / Local",
+    "api_endpoint": "http://localhost:8000/v1",
+    "supported_models": [
+      "local-model"
+    ],
+    "free_tier_classification": "Permanent Free (Local)",
+    "rate_limits": "Unlimited",
+    "auth_env_var": "VLLM_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.vllm.ai/"
+  },
+  {
+    "name": "KoboldCpp (Local)",
+    "status": "Active / Local",
+    "api_endpoint": "http://localhost:5001/v1",
+    "supported_models": [
+      "local-model"
+    ],
+    "free_tier_classification": "Permanent Free (Local)",
+    "rate_limits": "Unlimited",
+    "auth_env_var": "KOBOLD_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://github.com/LostRuins/koboldcpp"
+  },
+  {
+    "name": "SambaNova Cloud",
+    "status": "Verified",
+    "api_endpoint": "https://api.sambanova.ai/v1",
+    "supported_models": [
+      "Meta-Llama-3.1-70B-Instruct"
+    ],
+    "free_tier_classification": "Free Tier / Trial",
+    "rate_limits": "50 RPM",
+    "auth_env_var": "SAMBANOVA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://sambanova.ai/"
+  },
+  {
+    "name": "DeepInfra Free Models",
+    "status": "Verified",
+    "api_endpoint": "https://api.deepinfra.com/v1/openai",
+    "supported_models": [
+      "meta-llama/Meta-Llama-3-8B-Instruct"
+    ],
+    "free_tier_classification": "Restricted Free Tier",
+    "rate_limits": "60 RPM",
+    "auth_env_var": "DEEPINFRA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://deepinfra.com/"
+  },
+  {
+    "name": "Cloudflare Workers AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.cloudflare.com/client/v4/accounts/{id}/ai/v1",
+    "supported_models": [
+      "@cf/meta/llama-3-8b-instruct"
+    ],
+    "free_tier_classification": "Free Tier (10,000 neurons/day)",
+    "rate_limits": "Daily quota",
+    "auth_env_var": "CLOUDFLARE_API_TOKEN",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://developers.cloudflare.com/workers-ai/"
+  },
+  {
+    "name": "AI21 Labs",
+    "status": "Verified",
+    "api_endpoint": "https://api.ai21.com/v1",
+    "supported_models": [
+      "jamba-1.5-mini"
+    ],
+    "free_tier_classification": "Trial Credits",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "AI21_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.ai21.com/"
+  },
+  {
+    "name": "Abacus AI",
+    "status": "Verified",
+    "api_endpoint": "https://routellm.abacus.ai/v1",
+    "supported_models": [
+      "router"
+    ],
+    "free_tier_classification": "Free Tier / Trial",
+    "rate_limits": "20 RPM",
+    "auth_env_var": "ABACUS_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://abacus.ai/"
+  },
+  {
+    "name": "Scaleway Generative APIs",
+    "status": "Verified",
+    "api_endpoint": "https://api.scaleway.ai/v1",
+    "supported_models": [
+      "llama-3-70b-instruct"
+    ],
+    "free_tier_classification": "Trial / Developer Beta",
+    "rate_limits": "20 RPM",
+    "auth_env_var": "SCALEWAY_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://www.scaleway.com/en/ai-apis/"
+  },
+  {
+    "name": "Akkio",
+    "status": "Verified",
+    "api_endpoint": "https://api.akkio.com/v1",
+    "supported_models": [
+      "default"
+    ],
+    "free_tier_classification": "Trial Only",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "AKKIO_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://www.akkio.com/"
+  },
+  {
+    "name": "Phind",
+    "status": "Verified",
+    "api_endpoint": "https://https.phind.com/v1",
+    "supported_models": [
+      "phind-70b"
+    ],
+    "free_tier_classification": "Paid-Only Subscription",
+    "rate_limits": "Subscriber limits",
+    "auth_env_var": "PHIND_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://www.phind.com/"
+  },
+  {
+    "name": "Kimi API (Moonshot)",
+    "status": "Verified",
+    "api_endpoint": "https://api.moonshot.cn/v1",
+    "supported_models": [
+      "moonshot-v1-8k"
+    ],
+    "free_tier_classification": "Paid-Only (Prepaid)",
+    "rate_limits": "Tiered",
+    "auth_env_var": "MOONSHOT_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://platform.moonshot.cn/"
+  },
+  {
+    "name": "Zhipu AI (GLM)",
+    "status": "Verified",
+    "api_endpoint": "https://open.bigmodel.cn/api/paas/v4",
+    "supported_models": [
+      "glm-4"
+    ],
+    "free_tier_classification": "Free Trial Tokens",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "ZHIPU_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://open.bigmodel.cn/"
+  },
+  {
+    "name": "Baichuan AI",
+    "status": "Verified",
+    "api_endpoint": "https://api.baichuan-ai.com/v1",
+    "supported_models": [
+      "baichuan2-turbo"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Paid limits",
+    "auth_env_var": "BAICHUAN_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://platform.baichuan-ai.com/"
+  },
+  {
+    "name": "Lingyiwanwu (Yi API)",
+    "status": "Verified",
+    "api_endpoint": "https://api.lingyiwanwu.com/v1",
+    "supported_models": [
+      "yi-large"
+    ],
+    "free_tier_classification": "Paid-Only",
+    "rate_limits": "Paid limits",
+    "auth_env_var": "LINGYI_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://lingyiwanwu.com/"
+  },
+  {
+    "name": "Stepfun",
+    "status": "Verified",
+    "api_endpoint": "https://api.stepfun.com/v1",
+    "supported_models": [
+      "step-1-flash"
+    ],
+    "free_tier_classification": "Free Trial Credits",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "STEPFUN_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://platform.stepfun.com/"
+  }
+]

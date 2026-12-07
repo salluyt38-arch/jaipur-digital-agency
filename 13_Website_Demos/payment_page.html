@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment - Pink City Business Agency</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body {background:#f3f4f6;color:#111827;display:flex;flex-direction:column;min-height:100vh}
+header {background:#2563eb;color:#fff;padding:16px 24px;text-align:center;position:sticky;top:0;z-index:10}
+header h1 {font-size:1.1rem;letter-spacing:1px}
+main {max-width:460px;margin:40px auto;padding:0 16px;flex:1}
+.card {background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.qr-box {background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:22px;text-align:center;margin-bottom:24px}
+.qr-box img {width:210px;height:210px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.qr-box p {margin-top:12px;color:#6b7280;font-size:.85rem}
+.upi-id {margin-bottom:24px;font-size:.9rem;color:#4b5563;word-break:break-all}
+.upi-id b {color:#111827}
+.amount {display:flex;justify-content:space-between;align-items:center;border:2px dashed #e5e7eb;border-radius:12px;padding:14px;margin-bottom:24px}
+.amount b {font-size:1.2rem;color:#2563eb}
+.btn {width:100%;background:#2563eb;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn:active {transform:scale(.98)}
+.success {display:none;text-align:center;padding:40px 20px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.success .tick {font-size:48px;color:#16a34a;margin-bottom:16px}
+.success h2 {color:#111827;margin-bottom:8px}
+.success p {color:#6b7280;font-size:.9rem}
+footer {text-align:center;padding:24px;color:#6b7280;font-size:.8rem;border-top:1px solid #e5e7eb}
+</style>
+</head>
+<body>
+<header><h1>💳 Payment - Pink City Business Agency</h1></header>
+<main>
+<div class="card">
+<div class="qr-box">
+<img src="C:/Users/pc/AppData/Local/hermes/cache/images/img_532ec1de6735.jpg" alt="UPI QR">
+<div class="upi-id"><b>UPI ID:</b> sallus1s2s3@axl<br><b>Bank:</b> Kotak Mahindra - 9166</div>
+</div>
+<div class="amount"><span>Amount</span><b id="amt">₹ 4,999</b></div>
+<button class="btn" id="payBtn">I have Paid / Confirm Payment</button>
+</div>
+<div class="success" id="success">
+<div class="tick">✓</div>
+<h2>Payment Received</h2>
+<p>Hum aapse jald hi sampark karenge. Aapki demo website taiyaar ki ja rahi hai.</p>
+</div>
+</main>
+<footer>Pink City Business Agency · Jaipur · Demo payment page</footer>
+<script>
+document.getElementById('payBtn').onclick=function(){
+document.getElementById('payBtn').style.display='none';
+document.getElementById('success').style.display='block';
+}
+</script>
+</body>
+</html>

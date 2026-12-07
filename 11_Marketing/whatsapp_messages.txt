@@ -1,0 +1,38 @@
+# WHATSAPP MARKETING SCRIPTS — Agent 5 (WhatsApp Marketing & Outreach)
+
+## MESSAGE 1: Initial Contact (New Lead)
+"Hi [Name], aapke business ke liye hum ek professional demo website banayenge. Aap dekh sakte hain ke kaise aapki dukaan online dikhayi degi. Website ka link mil jayega — aap dekh kar hi decide kar sakte hain. Kuch bhi karne se pehle demo dekhna hai. Kuch samay baad payment karwa sakte hain. Aapko koi pressure nahi. 😊"
+
+## MESSAGE 2: Follow-up (No Response in 24h)
+"Namaste [Name], sirf ek baar bata raha hoon — hum ek free demo website banayenge aapke business ke liye. Aap dekh sakte hain ke aapki dukaan online kaise dikhayi degi. Website ka link bhej raha hoon — bas dekhen aur decision karo. Payment sirf tab karwana hai jab aap satisfied ho. Aapko koi darr nahi. 🙏"
+
+## MESSAGE 3: Payment Confirmation
+"Namaste [Name], aapki payment confirm ho gayi! 🎉 Aapka demo website taiyaar ho raha hai. Aapko 24 hours mein link mil jayega. Payment karne ke baad koi bhi dikkat nahi hogi. Aapko website ka link mil jayega — aap dekhkar hi decision kar sakte hain. Jaldi kariye, hum aapke liye best kar rahe hain. 💪"
+
+## MESSAGE 4: After Payment
+"Namaste [Name], aapki payment successfully ho gayi! 🙌 Aapka demo website taiyaar ho raha hai. Aapko 24 hours mein link mil jayega. Website kaisi lagi? Kuch improvement chahiye? Aap humein bata sakte hain — hum aapke liye 100% ready hain."
+
+## MESSAGE 5: Final Delivery (Website Link)
+"Hi [Name], aapka demo website ready ho gaya! 🎉 Yeh dekhiye: [WEBSITE_LINK]  
+Aap dekh sakte hain ke aapki dukaan online kaise dikhayi degi.  
+Payment karne ke baad koi dikkat nahi hogi.  
+Aapko koi help chahiye? WhatsApp karein abhi! 💬"
+
+## MESSAGE 6: Abandoned Cart (Website Link)
+"Hi [Name], aapke liye hum ek beautiful demo website banayenge — aap dekh sakte hain ke aapki dukaan online kaise dikhayi degi.  
+Website ka link yahan hai: [WEBSITE_LINK]  
+Payment sirf tab karwana hai jab aap satisfied ho.  
+Aapko koi help chahiye? 😊"
+
+## MESSAGE 6: Payment Reminder
+"Hi [Name], sirf ek baat yaad karwa raha hoon — aapki payment ₹4,999 hi karwana hai.  
+Aapka demo website taiyaar ho raha hai.  
+Payment karne ke baad aapko 24 hours mein link mil jayega.  
+Aapko koi darr nahi — hum aapke liye 100% ready hain.  
+WhatsApp karein abhi: [WA_LINK]"
+
+## MESSAGE 7: Success Follow-up
+"Hi [Name], aapka website live ho gaya! 🎉  
+Aap dekh sakte hain: [WEBSITE_LINK]  
+Payment karne ke baad bhi hum aapke liye 24/7 available hain.  
+Aapko koi help chahiye? WhatsApp karein abhi! 💬"

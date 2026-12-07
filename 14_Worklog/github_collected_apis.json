@@ -1,0 +1,109 @@
+[
+  {
+    "name": "OpenRouter (Free Models)",
+    "repo": "open-free-llm-api/awesome-freellm-apis",
+    "api_endpoint": "https://openrouter.ai/api/v1",
+    "supported_models": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "baidu/ernie-5.5-flash-preview:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "google/gemma-4-31b-it:free",
+      "inclusionai/ling-3.2-flash:free",
+      "particle-ai/particle-1:free"
+    ],
+    "free_tier_classification": "Permanent Free Tier via OpenRouter",
+    "rate_limits": "20 RPM, 50 req/day",
+    "auth_env_var": "OPENROUTER_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://github.com/open-free-llm-api/awesome-freellm-apis"
+  },
+  {
+    "name": "Aion Labs",
+    "repo": "mnfst/awesome-free-llm-apis",
+    "api_endpoint": "https://api.aionlabs.ai/v1",
+    "supported_models": [
+      "aion-labs/aion-2.0",
+      "aion-labs/aion-rp-llama-3.1-8b",
+      "aion-labs/aion-3.0",
+      "aion-labs/aion-3.0-mini"
+    ],
+    "free_tier_classification": "Permanent Free Tier, No Credit Card",
+    "rate_limits": "15 RPM, 20K tokens/day",
+    "auth_env_var": "AION_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://github.com/mnfst/awesome-free-llm-apis"
+  },
+  {
+    "name": "Nous Portal",
+    "repo": "cabanj/free-llm-roster",
+    "api_endpoint": "https://portal.nousresearch.com/v1",
+    "supported_models": [
+      "meituan/longcat-2.5",
+      "qwen/qwen4-max",
+      "stepfun/step-3.7-flash"
+    ],
+    "free_tier_classification": "Permanent Free Tier via Nous Portal",
+    "rate_limits": "20 RPM",
+    "auth_env_var": "NOUS_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://github.com/cabanj/free-llm-roster"
+  },
+  {
+    "name": "NVIDIA NIM",
+    "repo": "OuterSpacee/free-ai-apis",
+    "api_endpoint": "https://integrate.api.nvidia.com/v1",
+    "supported_models": [
+      "meta/llama-3.1-70b-instruct",
+      "mistralai/mixtral-8x22b-instruct"
+    ],
+    "free_tier_classification": "Free Trial Credits / API Key",
+    "rate_limits": "10 RPM",
+    "auth_env_var": "NVIDIA_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": true,
+      "tool_calling": true,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://build.nvidia.com/"
+  },
+  {
+    "name": "Cerebras Inference",
+    "repo": "OuterSpacee/free-ai-apis",
+    "api_endpoint": "https://api.cerebras.ai/v1",
+    "supported_models": [
+      "llama3.1-70b",
+      "llama3.1-8b"
+    ],
+    "free_tier_classification": "Permanent Free Tier (1M tokens/day)",
+    "rate_limits": "30 RPM",
+    "auth_env_var": "CEREBRAS_API_KEY",
+    "api_format": "OpenAI Compatible",
+    "features": {
+      "vision": false,
+      "tool_calling": false,
+      "streaming": true
+    },
+    "verified_date": "2026-03-04",
+    "docs_url": "https://docs.cerebras.ai/"
+  }
+]

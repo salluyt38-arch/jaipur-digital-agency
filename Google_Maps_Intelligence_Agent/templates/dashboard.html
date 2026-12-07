@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaipur Business Intelligence Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+    <style>
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900/90 backdrop-blur-xl border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <a href="#" class="text-2xl font-bold text-indigo-500 tracking-wider">Jaipur Biz Directory</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Stats Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-10">
+            <div class="bg-gray-800 rounded-xl p-6">
+                <div class="text-3xl font-bold text-indigo-500">{{ total }}</div>
+                <div class="text-gray-400 text-sm mt-1">Total Businesses</div>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6">
+                <div class="text-3xl font-bold text-emerald-500">{{ cat_counts.get('Restaurants', 0) }}</div>
+                <div class="text-gray-400 text-sm mt-1">Restaurants</div>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6">
+                <div class="text-3xl font-bold text-sky-500">{{ cat_counts.get('Hospitals', 0) }}</div>
+                <div class="text-gray-400 text-sm mt-1">Hospitals</div>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6">
+                <div class="text-3xl font-bold text-amber-500">{{ cat_counts.get('Hotels', 0) }}</div>
+                <div class="text-gray-400 text-sm mt-1">Hotels</div>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6">
+                <div class="text-3xl font-bold text-rose-500">{{ cat_counts.get('Software Companies', 0) }}</div>
+                <div class="text-gray-400 text-sm mt-1">Software</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-gray-800 rounded-xl p-6 mb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                <div>
+                    <label class="text-gray-300 text-sm font-medium mb-1 block">Category</label>
+                    <select id="categoryFilter" class="bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full">
+                        <option value="All">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="text-gray-300 text-sm font-medium mb-1 block">Search</label>
+                    <input type="text" id="searchInput" placeholder="Search business name, address..." class="bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="businessGrid">
+            {% for b in businesses %}
+            <article class="bg-gray-800 rounded-xl p-6 card-hover">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-lg font-medium text-white hover:text-indigo-400 transition-colors">{{ b.business_name }}</h3>
+                    <span class="text-sm text-gray-400 capitalize">{{ b.business_category }}</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-3 line-clamp-2">{{ b.address }}</p>
+                
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="text-yellow-500 text-sm">⭐ {{ b.rating }}</div>
+                    <div class="text-gray-400 text-xs">({{ b.reviews_count }} reviews)</div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <a href="tel:{{ b.phone }}" class="text-indigo-400 hover:text-indigo-300 text-sm transition-colors flex items-center gap-1">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.12 2 12 12 0 0 1 0 2c0-2.05 1.5-3.8 3.33-4.22 2.03-.84 4-.75 4.92.44 3.26 3.13 7.74 3.13 7.74 1.04 6.08 3.86 11.7 6.59 13.31 1.8 7.09 2.25 9.88 1.23 9.88 1.02 0 1.99-.21 1.99-.21 1.48 1.01 1.88 1.23 1.88.59 0 .37-.5.59-.59.59-.01 0-.5-.01-.5-.01-2.08-1.6-3.68-3.55-3.68-3.55-2.28-.25-2.35 0-2.28.25-1.06 1.55-1.64 3.27-.2 3.27-.2 1.66 0 1.82.2 1.82.2 1.07 1.54 1.84 2.2 2.2 2.2.55 0 1.94-.01 1.94-.01 1.37 1.3 2.94.69 2.94.69 1.96 1.53 2.4 2.23 2.4 1.19 0 2.46-.07 2.46-.07 1.52 1.98-.3 2.34-.69 1.96-.8 1.96-.8 1.53-.44 1.72-.83 1.72-.83 1.34-.76 1.34-.76 1.66 1.08 2.12.55 2.24 1.55 2.24 2.09 0 3.87-1.35 3.87-3.65 0-1.09-.01-1.99-.01-3.88-1.8-1.8-3.65-3.65-3.65-5.3 0-1.09.38-1.95 1.2-2.64 1.1-1.08-.53-2.09-1.1-2.09-2.24 0-1.51.2-2.85.02-3.42 0 0 1.23-.3 3.38-.35 2.28 0 3.35 1.35 3.35 3.12 0 1.04.3 1.98.82 2.64l1.27 1.27a19.79 19.79 0 0 1-2.6 2.6l-1.27-1.27a19.5 19.5 0 0 1-2.65-2.65 19.79 19.79 0 0 1-1.07-3.6l-1.26 1.26a2 2 0 0 1-1.63-.82 2 2 0 0 1-.82-1.63 2 2 0 0 1 0-3.26 19.79 19.79 0 0 1 3.12-1.07 19.5 19.5 0 0 1 3.61-1.31 19.79 19.79 0 0 1 3.57-1.88 2 2 0 0 1 1.15-.3 2 2 0 0 1 3.31 0 19.79 19.79 0 0 1-.88 3.12 2 2 0 0 1-.82 1.63z"/>
+                        </svg>
+                        {{ b.phone }}
+                    </a>
+                    {% if b.website %}
+                    <a href="{{ b.website }}" target="_blank" class="text-indigo-400 hover:text-indigo-300 text-sm transition-colors flex items-center gap-1">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.72-8.15 8.15 0 0 0-1.57-3.02 1 1 0 0 0-.37-.08-.52.52 0 0 0-.37.08A12.88 12.88 0 0 0 2 5c.39-1.63 1.18-2.86 2.5-3.89 1.32-.98 2.86-1.5 4.6-1.5 1.69 0 3.26.52 4.6 1.5 1.69.96 2.5 1.26 2.5 3.89 0 1.01-.37 2.2-.88 3.15a4.97 4.97 0 0 0 .62 1.05 4.97 4.97 0 0 0 .62-.99 2.88 2.88 0 0 0-.15-1.78 2.88 2.88 0 0 0-.62-1.05 4.97 4.97 0 0 0-.62 1.05 2.88 2.88 0 0 0-.62 1.05 2.88 2.88 0 0 0-.62-.99 2.88 2.88 0 0 0-.62-1.05 2.88 2.88 0 0 0-.62 1.05 2.88 2.88 0 0 0-.62 1.05 2.88 2.88 0 0 0 0 8z"/>
+                        </svg>
+                        Website
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="text-xs text-gray-500 mb-3">
+                    <a href="{{ b.google_maps_url }}" target="_blank" class="text-indigo-400 hover:text-indigo-300 transition-colors">View on Map</a>
+                </div>
+                <span class="text-green-500 text-xs capitalize">{{ b.business_status }}</span> block
+            </article>
+            {% endfor %}
+        </div>
+
+        <!-- Export -->
+        <div class="mt-10 flex gap-4">
+            <a href="/output/jaipur_businesses.csv" download class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                📊 Download CSV
+            </a>
+            <a href="/output/jaipur_businesses.json" download class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                📁 Download JSON
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 text-center py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6"><p class="text-sm">Jaipur Business Intelligence Directory • Hermes Agent</p></div>
+    </footer>
+
+    <script>
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            const category = this.value;
+            document.querySelectorAll('#businessGrid article').forEach(card => {
+                const cat = card.querySelector('span').innerText;
+                if(category === 'All' || cat === category) { card.style.display = ''; }
+                else { card.style.display = 'none'; }
+            });
+        });
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const term = this.value.toLowerCase();
+            document.querySelectorAll('#businessGrid article').forEach(card => {
+                const name = card.querySelector('h3').innerText.toLowerCase();
+                const address = card.querySelector('p').innerText.toLowerCase();
+                const cat = card.querySelector('span').innerText.toLowerCase();
+                if(name.includes(term) || address.includes(term) || cat.includes(term)) { card.style.display = ''; }
+                else { card.style.display = 'none'; }
+            });
+        });
+    </script>
+</body>
+</html>

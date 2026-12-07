@@ -1,0 +1,32 @@
+# FACEBOOK ADS — Jaipur Business Campaign
+# Agent 1 (Facebook Ads Manager) — triggers only when Saallu says "chalao"
+
+## CAMPAIGN 1: LOCAL BUSINESS AWARENESS (Jaipur)
+Objective: Leads (WhatsApp message)
+Location: Jaipur, Rajasthan (15 km radius)
+Age: 25-55
+Placements: Facebook Feed, Instagram Stories, Messenger
+Daily Budget: ₹100 (test)
+
+### Ad Copy — Hindi/Hinglish
+Headline: Apni dukaan ko online layiye — sirf ₹4,999 mein
+Primary text:
+Jaipur ke restaurant, gym, school aur bangles store wale bhaiyon!
+Aapki koi website nahi? Koi landing page nahi? Grahak aapko Google par dhoond paate nahi.
+Hum aapke liye professional demo website banayenge — dikhayenge pehle, payment baad mein.
+WhatsApp karein abhi: [WA_LINK]
+
+Call to action: Send WhatsApp Message
+
+### Ad Copy — English (alt)
+Headline: Get a Website for Your Jaipur Shop — ₹4,999
+Body: No website? No landing page? Customers can't find you on Google. We build a demo website for you first — you see it, then you pay.
+WhatsApp us today: [WA_LINK]
+
+## CREATIVE NOTES
+- Image: Before/after — mobile phone showing a blank screen vs. live demo website
+- Video (15s): Scroll through demo website → WhatsApp chat → UPI QR payment
+- Form: Instant form / WhatsApp click-to-chat
+
+## LEAD FLOW
+FB/IG Ad → WhatsApp click → Agent 5 sends demo link → Agent 6 shares UPI QR → Payment → Website delivered

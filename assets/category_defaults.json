@@ -1,151 +1,571 @@
 {
+  "Plumbing & Sanitary": {
+    "tagline": "Trusted Plumbing & Sanitary Experts serving Malviya Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 8:00 AM – 9:00 PM",
+    "services": [
+      {
+        "group": "Pipelines",
+        "title": "🚰 CPVC & UPVC Concealed Piping",
+        "desc": "Leak-proof Astral/Ashirvad pipeline installation with 10-bar pressure testing.",
+        "price": "₹85 / sq.ft"
+      },
+      {
+        "group": "Sanitary",
+        "title": "🚿 Jaquar / Kohler Sanitary & Diverters",
+        "desc": "Wall-hung WC, concealed cistern, rain shower & vanity installation.",
+        "price": "₹799 / Fitting"
+      },
+      {
+        "group": "Pumps",
+        "title": "💧 Overhead Tank, RO & Pressure Booster",
+        "desc": "Automatic tank level controllers and Grundfos/Crompton pressure pumps.",
+        "price": "₹1,299 Setup"
+      },
+      {
+        "group": "Repairs",
+        "title": "🔍 Thermal Leakage & Waterproof Grouting",
+        "desc": "Zero-breakage tile joint sealing and seepage blockage repair.",
+        "price": "₹399 Inspection"
+      }
+    ]
+  },
+  "Travel & Tours": {
+    "tagline": "Trusted Travel & Tours Experts serving C-Scheme & Jaipur with transparent pricing and rapid support.",
+    "hours": "24×7 Booking & Airport Pickup Support",
+    "services": [
+      {
+        "group": "Cabs",
+        "title": "🚕 Jaipur Local Sightseeing (8 Hr / 80 Km)",
+        "desc": "AC Dzire/Etios covering Amer Fort, Hawa Mahal, City Palace & Nahargarh.",
+        "price": "₹1,799 / Day"
+      },
+      {
+        "group": "Outstation",
+        "title": "🛣️ Udaipur / Jodhpur / Khatu Shyam / Delhi",
+        "desc": "Clean Innova Crysta, Ertiga & Tempo Travellers with polite drivers.",
+        "price": "₹12 / Km Onwards"
+      },
+      {
+        "group": "Packages",
+        "title": "🏰 Royal Rajasthan 4N/5D Family Tour",
+        "desc": "Jaipur–Ajmer–Pushkar–Udaipur complete hotels + sightseeing cab.",
+        "price": "₹9,999 / Person"
+      },
+      {
+        "group": "Airport",
+        "title": "✈️ Fixed-Rate Jaipur Airport Pick & Drop",
+        "desc": "Guaranteed on-time pickup with zero surge pricing or night hassles.",
+        "price": "₹499 Flat"
+      }
+    ]
+  },
+  "Steel Fabrication": {
+    "tagline": "Trusted Steel Fabrication Experts serving Sodala & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 9:00 AM – 8:00 PM",
+    "services": [
+      {
+        "group": "Gates",
+        "title": "🚪 CNC Laser-Cut Main Gates & MS Grills",
+        "desc": "Heavy-gauge Tata/Apollo steel designer main gates with red-oxide & PU paint.",
+        "price": "₹160 / sq.ft"
+      },
+      {
+        "group": "Railings",
+        "title": "✨ SS 304 Balcony & Toughened Glass Railings",
+        "desc": "Rust-proof Jindal SS 304 pipes with 12mm toughened glass fittings.",
+        "price": "₹340 / sq.ft"
+      },
+      {
+        "group": "Sheds",
+        "title": "🏗️ Terrace Pergola, Parking & Industrial Sheds",
+        "desc": "Color-coated JSW sheets, polycarbonate roofs & structural trusses.",
+        "price": "₹185 / sq.ft"
+      },
+      {
+        "group": "Shutters",
+        "title": "🏪 Motorized Rolling Shutters & Collapsible Gates",
+        "desc": "High-security heavy channel shop shutters with remote motor options.",
+        "price": "₹190 / sq.ft"
+      }
+    ]
+  },
+  "Solar Rooftop Systems": {
+    "tagline": "Trusted Solar Rooftop Systems Experts serving Vidhyadhar Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 9:30 AM – 7:00 PM",
+    "services": [
+      {
+        "group": "Residential",
+        "title": "☀️ 3 kW On-Grid Home Solar (PM Surya Ghar)",
+        "desc": "Mono-PERC / TOPCon bifacial panels + JVVNL net metering & subsidy assistance.",
+        "price": "₹1.65L (Subsidy Eligible)"
+      },
+      {
+        "group": "Commercial",
+        "title": "🏭 5 kW – 25 kW Commercial Rooftop",
+        "desc": "Cut office/school/factory electricity bills by up to 85% with 3-year ROI.",
+        "price": "₹49,000 / kW"
+      },
+      {
+        "group": "Hybrid",
+        "title": "🔋 Hybrid Solar with Lithium Battery",
+        "desc": "Seamless power backup for areas with voltage fluctuation or outages.",
+        "price": "₹2.35L Onwards"
+      },
+      {
+        "group": "AMC",
+        "title": "🧽 Solar Panel Cleaning & Health Audit",
+        "desc": "De-mineralized wash, inverter thermography & generation optimization.",
+        "price": "₹999 / Visit"
+      }
+    ]
+  },
   "Properties & Builders": {
-    "tagline": "JDA Approved Luxury Villas, 2/3 BHK Flats & Prime Residential Plots in Jaipur",
-    "hours": "Mon–Sun: 9:30 AM – 7:30 PM (Site Visits Open)",
+    "tagline": "Trusted Properties & Builders Experts serving Vaishali Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sun: 9:30 AM – 7:30 PM",
     "services": [
       {
-        "group": "flats",
+        "group": "Flats",
         "title": "🏡 3 BHK Signature Residences",
-        "desc": "1450 sq.ft. • Modular Kitchen & Balconies in Jaipur",
-        "price": "₹46 Lakhs Onwards"
+        "desc": "Spacious ready-to-move apartments with modular kitchen & covered parking.",
+        "price": "₹46L Onwards"
       },
       {
-        "group": "flats",
-        "title": "🏢 2 BHK Smart Homes",
-        "desc": "1080 sq.ft. • Ready-to-Move with Covered Stilt Parking",
-        "price": "₹32 Lakhs Onwards"
+        "group": "Flats",
+        "title": "🏢 2 BHK JDA Approved Homes",
+        "desc": "Prime gated societies with loan approval from SBI, HDFC & ICICI.",
+        "price": "₹32L Onwards"
       },
       {
-        "group": "villas",
-        "title": "🏛️ Independent Duplex Villa",
-        "desc": "110 Sq.Yd. Plot • Private Lawn & Italian Marble Finish",
-        "price": "₹82 Lakhs Onwards"
+        "group": "Villas",
+        "title": "🏛️ Independent Duplex Villas",
+        "desc": "Private lawn, terrace sit-out & Italian marble finish in prime colonies.",
+        "price": "₹82L Onwards"
       },
       {
-        "group": "plots",
-        "title": "📍 JDA Approved Corner Plot",
-        "desc": "125 Sq.Yd. • 40ft Road, Underground Electricity & Park Facing",
-        "price": "₹3200 / sq.ft."
+        "group": "Plots",
+        "title": "📍 JDA Patta Residential & Corner Plots",
+        "desc": "Clear-title investment plots on wide 40ft/60ft sector roads.",
+        "price": "₹3,400 / sq.ft"
       }
     ]
   },
-  "Restaurant & Cafe": {
-    "tagline": "Authentic Rajasthani Royal Thali, Wood-Fired Pizzas & Fresh Cafe Brews in Jaipur",
-    "hours": "Daily: 11:00 AM – 11:30 PM",
+  "Interior & False Ceiling": {
+    "tagline": "Trusted Interior & False Ceiling Experts serving Sodala & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 10:00 AM – 8:00 PM",
     "services": [
       {
-        "group": "mains",
-        "title": "👑 Maharaja Rajasthani Thali",
-        "desc": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Missi Roti, Boondi Raita & Sweet",
-        "price": "₹320"
+        "group": "Ceilings",
+        "title": "✨ Gypsum & POP False Ceiling + LED",
+        "desc": "Acoustic Saint-Gobain gypsum boards with concealed cove profile lighting.",
+        "price": "₹95 / sq.ft"
       },
       {
-        "group": "starters",
-        "title": "🧀 Tandoori Paneer Tikka Platter",
-        "desc": "Char-grilled cottage cheese cubes marinated in smoked spices with mint chutney",
-        "price": "₹249"
+        "group": "Turnkey",
+        "title": "🛋️ Complete 2BHK/3BHK Home Interior",
+        "desc": "Wardrobes, TV console, beds, wall paneling & curtains customized to space.",
+        "price": "₹4.8L Onwards"
       },
       {
-        "group": "mains",
-        "title": "🍛 Special Kadai Paneer & Butter Naan Combo",
-        "desc": "Rich tomato-cashew gravy served hot with 2 garlic butter naans & jeera rice",
-        "price": "₹299"
+        "group": "Woodwork",
+        "title": "🪵 Custom Wardrobes & TV Units",
+        "desc": "BWP Marine Ply with HDHMR shutters & Hettich soft-close hardware.",
+        "price": "₹1,350 / sq.ft"
       },
       {
-        "group": "beverages",
-        "title": "☕ Signature Hazelnut Cold Coffee & Brownie",
-        "desc": "Thick Belgian chocolate blend topped with choco chips + warm walnut brownie",
-        "price": "₹169"
-      }
-    ]
-  },
-  "Fitness & Gym": {
-    "tagline": "Imported Strength Machines, Fat Loss Transformations & Certified Coaches in Jaipur",
-    "hours": "Morning 5:30 AM – 11:00 AM | Evening 4:00 PM – 10:00 PM",
-    "services": [
-      {
-        "group": "plans",
-        "title": "🔥 Monthly Transformation Pass",
-        "desc": "Full gym floor access + cardio theater + general trainer support + locker",
-        "price": "₹1399 / Month"
-      },
-      {
-        "group": "plans",
-        "title": "🏆 Quarterly Pro Membership (Best Value)",
-        "desc": "90 Days unlimited access + BMI body scan + customized Indian diet chart",
-        "price": "₹3499 / 3 Months"
-      },
-      {
-        "group": "programs",
-        "title": "💪 Strength & Hypertrophy Zone",
-        "desc": "Olympic squat racks, calibrated plates, cable crossovers & biomechanical machines",
-        "price": "Included in Pass"
-      },
-      {
-        "group": "batches",
-        "title": "🧘 Morning Zumba, Yoga & HIIT Batch",
-        "desc": "High-energy 60-min group sessions for fat loss, stamina & core mobility",
-        "price": "6:30 AM & 6:30 PM"
-      }
-    ]
-  },
-  "Public School & Coaching": {
-    "tagline": "CBSE/RBSE Academic Excellence, IIT-JEE/NEET Foundation & Smart Classrooms in Jaipur",
-    "hours": "Office & Counseling: Mon–Sat, 8:00 AM – 4:00 PM",
-    "services": [
-      {
-        "group": "school",
-        "title": "📘 Primary & Middle Wing (Nursery – VIII)",
-        "desc": "Activity-based CBSE/RBSE curriculum, English fluency & Olympiad foundation",
-        "price": "Admissions Open"
-      },
-      {
-        "group": "school",
-        "title": "🎓 Senior Secondary (IX – XII Science & Commerce)",
-        "desc": "Board exam mastery with weekly OMR tests, practical labs & career counseling",
-        "price": "Merit Scholarships"
-      },
-      {
-        "group": "coaching",
-        "title": "🎯 IIT-JEE / NEET & SSC Foundation Batches",
-        "desc": "Small-batch personalized mentoring by senior Jaipur & Kota faculty + DPPs",
-        "price": "₹2200 / Month"
-      },
-      {
-        "group": "facilities",
-        "title": "💻 Coding, Spoken English & Computer Lab",
-        "desc": "Modern IT lab, robotics basics, personality development & public speaking clubs",
-        "price": "Included Activity"
+        "group": "Design",
+        "title": "📐 3D Interior Renders & Layout Plan",
+        "desc": "Photorealistic 3D walkthroughs before carpenter or civil work starts.",
+        "price": "₹15,000 / Flat"
       }
     ]
   },
   "Bangles & Handicrafts": {
-    "tagline": "Authentic Jaipur Handmade Lac Bangles, Bridal Suhag Chuda & Kundan Sets in Jaipur",
+    "tagline": "Trusted Bangles & Handicrafts Experts serving Jhotwara & Jaipur with transparent pricing and rapid support.",
     "hours": "Daily: 10:00 AM – 9:00 PM",
     "services": [
       {
-        "group": "bridal",
+        "group": "Bridal",
         "title": "💍 Royal Bridal Suhag Chuda Set",
-        "desc": "Handcrafted maroon & gold lac chuda studded with AD stones & pearls (Sizes 2.2–2.8)",
-        "price": "₹1199"
+        "desc": "Handcrafted maroon & gold lac chuda with kundan & pearl inlay.",
+        "price": "₹1,299 Onwards"
       },
       {
-        "group": "lac",
-        "title": "🎨 Authentic Jaipur Lac Bangle Box (Set of 12)",
-        "desc": "Skin-safe natural lac bangles hand-painted with meenakari & mirror work",
-        "price": "₹299 / Set"
+        "group": "Lac",
+        "title": "🎨 Authentic Jaipur Lac Bangle Box (12 Pcs)",
+        "desc": "Skin-safe natural shellac bangles hand-painted by Johri Bazar artisans.",
+        "price": "₹299 / Box"
       },
       {
-        "group": "wholesale",
-        "title": "✨ Kundan Meenakari Bridal Choker & Bangle Combo",
-        "desc": "Statement wedding necklace, jhumkas & matching kadas in velvet gift box",
-        "price": "₹2299"
+        "group": "Kundan",
+        "title": "✨ Kundan Meenakari Bridal Choker & Kada",
+        "desc": "Statement wedding jewelry combo in velvet presentation box.",
+        "price": "₹2,499 Onwards"
       },
       {
-        "group": "wholesale",
-        "title": "🎁 Wedding Mehndi & Return Gift Bulk Packs",
-        "desc": "25+ colorful lac/glass bangle gift pouches customized for sangeet favors",
-        "price": "Wholesale Factory Price"
+        "group": "Wholesale",
+        "title": "🎁 Sangeet Return Gift & Bulk Packs",
+        "desc": "25+ colorful lac & glass bangle potli favors at wholesale pricing.",
+        "price": "Factory Rate"
+      }
+    ]
+  },
+  "Modular Kitchen": {
+    "tagline": "Trusted Modular Kitchen Experts serving Mansarovar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 10:00 AM – 8:00 PM",
+    "services": [
+      {
+        "group": "Modular",
+        "title": "🍳 L-Shaped & U-Shaped Modular Kitchen",
+        "desc": "Moisture-proof BWP plywood carcass with soft-close Hettich/Hafele channels.",
+        "price": "₹1.35L Onwards"
+      },
+      {
+        "group": "Wardrobes",
+        "title": "🚪 Sliding & Hinged Floor-to-Ceiling Wardrobes",
+        "desc": "Profile glass doors, sensor LED strips & dedicated locker drawers.",
+        "price": "₹1,450 / sq.ft"
+      },
+      {
+        "group": "Hardware",
+        "title": "⚙️ Chimney, Built-in Hob & Pantry Tall Unit",
+        "desc": "Elica/Faber ducted chimneys, magic corners & oil pull-outs.",
+        "price": "₹24,999 Bundle"
+      },
+      {
+        "group": "Countertop",
+        "title": "🪨 Quartz & Granite Countertop Fabrication",
+        "desc": "Stain-proof Kalinga/Nano quartz slabs with undermount sink fitting.",
+        "price": "₹450 / sq.ft"
+      }
+    ]
+  },
+  "Gyms & Fitness": {
+    "tagline": "Trusted Gyms & Fitness Experts serving Vaishali Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "5:30 AM – 11:00 AM | 4:00 PM – 10:00 PM",
+    "services": [
+      {
+        "group": "Plans",
+        "title": "🔥 Monthly Transformation Pass",
+        "desc": "Unlimited gym floor + cardio theater + general coach guidance + locker.",
+        "price": "₹1,499 / Mo"
+      },
+      {
+        "group": "Plans",
+        "title": "🏆 Quarterly Pro Membership (Best Value)",
+        "desc": "90 days full access + InBody scan + custom Indian diet chart.",
+        "price": "₹3,699 / Qtr"
+      },
+      {
+        "group": "Programs",
+        "title": "💪 Strength, Squat Racks & Free Weights",
+        "desc": "Imported biomechanical machines, deadlift platforms & Olympic racks.",
+        "price": "Included"
+      },
+      {
+        "group": "Batches",
+        "title": "🧘 Morning Zumba, Yoga & HIIT Studio",
+        "desc": "Dedicated women's batch & high-energy evening fat-burn group classes.",
+        "price": "6:30 AM / 6:30 PM"
+      }
+    ]
+  },
+  "Electrical & Wiring": {
+    "tagline": "Trusted Electrical & Wiring Experts serving Raja Park & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 8:30 AM – 9:00 PM (Emergency Support)",
+    "services": [
+      {
+        "group": "Wiring",
+        "title": "⚡ Complete Concealed House Rewiring",
+        "desc": "Havells/Finolex FR-LSH copper wiring with proper earthing & MCB distribution.",
+        "price": "₹120 / sq.ft"
+      },
+      {
+        "group": "Backup",
+        "title": "🔋 Inverter, Stabilizer & DG Changeover",
+        "desc": "Clean dual-load inverter wiring and automatic phase changeover panels.",
+        "price": "₹1,499 Visit"
+      },
+      {
+        "group": "Lighting",
+        "title": "💡 Architectural Chandelier & Profile LED",
+        "desc": "Indoor cove strips, gate pillar lights, garden bollards & ceiling fans.",
+        "price": "₹250 / Point"
+      },
+      {
+        "group": "Maintenance",
+        "title": "🔧 Fault Finding, Earthing & MCB Repair",
+        "desc": "Rapid 60-minute electrician dispatch for short-circuits and tripping.",
+        "price": "₹299 Inspection"
+      }
+    ]
+  },
+  "Painting & Waterproofing": {
+    "tagline": "Trusted Painting & Waterproofing Experts serving Shyam Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sun: 9:00 AM – 8:00 PM",
+    "services": [
+      {
+        "group": "Interior",
+        "title": "🎨 Interior Putty, Primer & Royale Finish",
+        "desc": "2 coats Birla/JK putty, dust-free sanding & washable luxury emulsion.",
+        "price": "₹26 / sq.ft"
+      },
+      {
+        "group": "Exterior",
+        "title": "🏠 Weatherproof Apex Ultima Exterior",
+        "desc": "UV & monsoon-resistant exterior coating suited for Jaipur heat.",
+        "price": "₹30 / sq.ft"
+      },
+      {
+        "group": "Waterproof",
+        "title": "🛡️ Terrace & Wall Damp-Proofing",
+        "desc": "Dr. Fixit / Asian Damp Proof membrane treatment stopping seepage permanently.",
+        "price": "₹42 / sq.ft"
+      },
+      {
+        "group": "Textures",
+        "title": "✨ Designer Stencils, Royal Play & Polish",
+        "desc": "Accent walls, metallic finishes & wooden door PU melamine polish.",
+        "price": "₹65 / sq.ft"
+      }
+    ]
+  },
+  "Beauty Salons & Makeup": {
+    "tagline": "Trusted Beauty Salons & Makeup Experts serving Shyam Nagar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 10:00 AM – 9:00 PM",
+    "services": [
+      {
+        "group": "Bridal",
+        "title": "👰 HD & Airbrush Bridal Makeup Package",
+        "desc": "Pre-bridal facials, saree draping, hair styling & trial session.",
+        "price": "₹12,999 Onwards"
+      },
+      {
+        "group": "Hair",
+        "title": "✂️ Keratin, Smoothening & Global Color",
+        "desc": "L'Oréal & Schwarzkopf damage-free smoothing, balayage & haircuts.",
+        "price": "₹2,499 Onwards"
+      },
+      {
+        "group": "Skin",
+        "title": "✨ HydraFacial & Detan Glow Rituals",
+        "desc": "Instant glass-skin brightening facials & botanical skin therapies.",
+        "price": "₹1,199 / Session"
+      },
+      {
+        "group": "Grooming",
+        "title": "💅 Party Makeup, Nails & Groom Styling",
+        "desc": "Gel nail extensions, party glam & men's luxury grooming.",
+        "price": "₹699 Onwards"
+      }
+    ]
+  },
+  "Building & Civil Contractors": {
+    "tagline": "Trusted Building & Civil Contractors Experts serving Tonk Road & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 9:00 AM – 7:30 PM",
+    "services": [
+      {
+        "group": "Turnkey",
+        "title": "🏗️ With-Material House Construction",
+        "desc": "Complete RCC structure, brickwork, plaster, wiring & flooring with branded cement/steel.",
+        "price": "₹1,650 / sq.ft"
+      },
+      {
+        "group": "Structure",
+        "title": "🧱 Grey Structure / Labour Contract",
+        "desc": "Accurate engineering layout, shuttering, bar bending & curing by skilled masons.",
+        "price": "₹260 / sq.ft"
+      },
+      {
+        "group": "Renovation",
+        "title": "🔨 Home Remodeling & Extension",
+        "desc": "Structural floor additions, balcony remodeling & reinforcement across Jaipur.",
+        "price": "Custom Quote"
+      },
+      {
+        "group": "Commercial",
+        "title": "🏢 Commercial Showrooms & Offices",
+        "desc": "Fast-track structural and elevation execution with JDA/municipal compliance.",
+        "price": "₹1,450 / sq.ft"
+      }
+    ]
+  },
+  "Hardware & Electronics": {
+    "tagline": "Trusted Hardware & Electronics Experts serving C-Scheme & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 9:30 AM – 8:30 PM",
+    "services": [
+      {
+        "group": "Sanitary",
+        "title": "🚰 Branded Pipes, Taps & Tanks (Wholesale)",
+        "desc": "Astral CPVC pipes, Jaquar/Hindware fittings & Sintex water tanks.",
+        "price": "Dealer Rates"
+      },
+      {
+        "group": "Tools",
+        "title": "🔩 Power Tools, Fasteners & Plywood",
+        "desc": "Bosch drills, angle grinders, locks, hinges & waterproof adhesives.",
+        "price": "GST Billing"
+      },
+      {
+        "group": "Electrical",
+        "title": "💡 LED Panels, Wires, Switches & Fans",
+        "desc": "Havells, Anchor & Orient bulk contractor supply at wholesale margins.",
+        "price": "Bulk Discounts"
+      },
+      {
+        "group": "Delivery",
+        "title": "🚚 Same-Day Jaipur Site Material Dispatch",
+        "desc": "Order via WhatsApp list and get direct delivery to your construction site.",
+        "price": "2-Hr Dispatch"
+      }
+    ]
+  },
+  "Clinics & Dental Care": {
+    "tagline": "Trusted Clinics & Dental Care Experts serving Raja Park & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 9:30 AM – 2:00 PM | 5:00 PM – 8:30 PM",
+    "services": [
+      {
+        "group": "Consult",
+        "title": "🩺 Specialist Consultation & Checkup",
+        "desc": "Thorough digital diagnosis, vitals check & personalized prescription plan.",
+        "price": "₹300 / Visit"
+      },
+      {
+        "group": "Dental",
+        "title": "🦷 Painless RCT, Scaling & Smile Design",
+        "desc": "Ultrasonic scaling, ceramic crowns & invisible aligner consultation.",
+        "price": "₹799 Onwards"
+      },
+      {
+        "group": "Implants",
+        "title": "🔬 Digital X-Ray & Dental Implants",
+        "desc": "Zero-pain implant placement with biocompatible titanium fixtures.",
+        "price": "₹14,999 Onwards"
+      },
+      {
+        "group": "Care",
+        "title": "💊 Preventive Health & Family Care Plans",
+        "desc": "Annual wellness checkups, child care & senior citizen monitoring.",
+        "price": "₹1,499 / Yr"
+      }
+    ]
+  },
+  "Schools & Coaching": {
+    "tagline": "Trusted Schools & Coaching Experts serving Sanganer & Jaipur with transparent pricing and rapid support.",
+    "hours": "Mon–Sat: 8:00 AM – 4:00 PM",
+    "services": [
+      {
+        "group": "School",
+        "title": "📘 Primary & Middle Wing (Nursery – VIII)",
+        "desc": "Activity-based CBSE/RBSE curriculum, English fluency & Olympiad prep.",
+        "price": "Admissions Open"
+      },
+      {
+        "group": "School",
+        "title": "🎓 Senior Secondary (IX–XII Sci & Comm)",
+        "desc": "Weekly OMR tests, practical science labs & career mentoring.",
+        "price": "Merit Scholarships"
+      },
+      {
+        "group": "Coaching",
+        "title": "🎯 IIT-JEE / NEET / Foundation Batches",
+        "desc": "Small focused batches by senior faculty with daily doubt counters.",
+        "price": "₹2,400 / Mo"
+      },
+      {
+        "group": "Skills",
+        "title": "💻 Robotics, Coding & Spoken English",
+        "desc": "Modern computer lab, debate clubs & sports academy coaching.",
+        "price": "Included"
+      }
+    ]
+  },
+  "Auto Care & Garages": {
+    "tagline": "Trusted Auto Care & Garages Experts serving Mansarovar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 9:00 AM – 8:00 PM",
+    "services": [
+      {
+        "group": "Service",
+        "title": "🚗 Periodic Car Service & Synthetic Oil",
+        "desc": "5W-30/40 Castrol/Mobil oil, genuine filters, 40-point inspection & wash.",
+        "price": "₹2,499 Onwards"
+      },
+      {
+        "group": "AC",
+        "title": "❄️ Car AC Gas Refill & Cooling Coil Clean",
+        "desc": "R134a genuine refrigerant top-up & compressor health check.",
+        "price": "₹1,199 / Refill"
+      },
+      {
+        "group": "Detailing",
+        "title": "✨ 9H Ceramic Coating & Rubbing Polish",
+        "desc": "3M interior deep dry-clean, swirl removal & hydrophobic ceramic shield.",
+        "price": "₹1,499 Onwards"
+      },
+      {
+        "group": "Body",
+        "title": "🛠️ Denting, Booth Painting & Insurance Cashless",
+        "desc": "Computerized color match & battery/towing roadside assistance.",
+        "price": "Free Estimate"
+      }
+    ]
+  },
+  "Restaurants & Cafes": {
+    "tagline": "Trusted Restaurants & Cafes Experts serving Mansarovar & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 11:00 AM – 11:30 PM",
+    "services": [
+      {
+        "group": "Thali",
+        "title": "👑 Maharaja Rajasthani Royal Thali",
+        "desc": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Missi Roti & Chhena Sweet.",
+        "price": "₹349 / Thali"
+      },
+      {
+        "group": "Starters",
+        "title": "🧀 Tandoori Paneer Tikka & Platter",
+        "desc": "Smoked cottage cheese, hara bhara kabab & crispy starters with mint dip.",
+        "price": "₹259 Onwards"
+      },
+      {
+        "group": "Mains",
+        "title": "🍛 Chef Special North Indian & Combos",
+        "desc": "Kadai Paneer, Dal Makhani, Garlic Naan & Jeera Rice family combos.",
+        "price": "₹299 / Combo"
+      },
+      {
+        "group": "Cafe",
+        "title": "☕ Belgian Cold Coffee & Wood-Fired Pizza",
+        "desc": "Fresh stone-baked pizzas, loaded pastas & thick cold brew shakes.",
+        "price": "₹169 Onwards"
+      }
+    ]
+  },
+  "Boutiques & Garments": {
+    "tagline": "Trusted Boutiques & Garments Experts serving Amber Road & Jaipur with transparent pricing and rapid support.",
+    "hours": "Daily: 10:30 AM – 9:00 PM",
+    "services": [
+      {
+        "group": "Bridal",
+        "title": "👗 Custom Bridal Lehenga & Designer Sarees",
+        "desc": "Hand-embroidered gota patti, zardozi & bandhej bridal couture.",
+        "price": "₹8,500 Onwards"
+      },
+      {
+        "group": "Stitching",
+        "title": "🧵 Bespoke Designer Blouse & Suit Tailoring",
+        "desc": "Perfect fit trial, padding, tassels & 48-hour express delivery.",
+        "price": "₹650 Onwards"
+      },
+      {
+        "group": "Ethnic",
+        "title": "✨ Festive Kurtis, Co-ord Sets & Anarkalis",
+        "desc": "Pure Jaipur handblock cotton, chanderi & muslin daily/party wear.",
+        "price": "₹1,199 Onwards"
+      },
+      {
+        "group": "Bulk",
+        "title": "🎁 Wedding Trousseau & Family Uniform Sets",
+        "desc": "Coordinated haldi, mehndi & family outfits custom stitched to measure.",
+        "price": "Wholesale Price"
       }
     ]
   }

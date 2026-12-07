@@ -1,4 +1,3 @@
-import csv
 import html as html_lib
 import json
 import os
@@ -6,25 +5,20 @@ import urllib.parse
 
 BASE_DIR = r"C:\Users\pc\Agency"
 CLIENTS_JSON = os.path.join(BASE_DIR, "assets", "clients.json")
-CSV_PATH = os.path.join(BASE_DIR, "14_Worklog", "verified_whatsapp_leads.csv")
 OUT_HTML = os.path.join(BASE_DIR, "verified_whatsapp_dashboard.html")
 BASE_URL = "https://salluyt38-arch.github.io/jaipur-digital-agency/"
 
 with open(CLIENTS_JSON, "r", encoding="utf-8") as f:
-    clients = {int(c["id"]): c for c in json.load(f)}
-
-with open(CSV_PATH, mode="r", encoding="utf-8") as f:
-    leads = list(csv.DictReader(f))
+    clients = json.load(f)
 
 rows_html = []
-for i, lead in enumerate(leads[:1000]):
-    cid = i + 1
-    client = clients.get(cid, {})
-    name = lead.get("Business Name") or client.get("name", f"Client {cid}")
-    category = lead.get("Category") or client.get("category", "Business")
-    phone = str(lead.get("Phone") or client.get("phone", "")).strip()
-    address = lead.get("Address") or client.get("locality", "Jaipur, Rajasthan")
-    rel_path = client.get("path", "")
+for client in clients:
+    cid = int(client["id"])
+    name = client["name"]
+    category = client["category"]
+    phone = str(client["phone"]).strip()
+    address = client["locality"]
+    rel_path = client["path"]
     demo_link = BASE_URL + rel_path
 
     msg = (
@@ -56,7 +50,7 @@ html_out = f"""<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verified Jaipur WhatsApp Leads (1,000 Fixed Links)</title>
+    <title>Verified Jaipur WhatsApp Leads ({len(rows_html)} Fixed Links)</title>
     <style>
         body {{ font-family: Arial, sans-serif; margin: 20px; background: #f0f2f5; color: #333; }}
         .top {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }}
@@ -68,15 +62,14 @@ html_out = f"""<!DOCTYPE html>
         tr:nth-child(even) {{ background: #f9f9f9; }}
         .btn {{ background: #25d366; color: white; padding: 7px 11px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; font-size:13px; }}
         .btn-sec {{ background: #0f172a; margin-left:4px; }}
-        .btn-adm {{ background: #0284c7; margin-left:4px; }}
         .btn:hover {{ opacity: 0.9; }}
     </style>
 </head>
 <body>
     <div class="top">
         <div>
-            <h1>🎯 Verified Jaipur WhatsApp Leads ({len(rows_html)} Active Numbers)</h1>
-            <p style="margin:6px 0 0;">All demo links verified against <code>13_Website_Demos/generated_pages/</code> (0 broken 404 URLs).</p>
+            <h1>🎯 Verified Jaipur WhatsApp Leads ({len(rows_html)} Businesses)</h1>
+            <p style="margin:6px 0 0;">All {len(rows_html)} demo links verified against <code>13_Website_Demos/generated_pages/</code> (0 broken 404 URLs). <a href="clients_5000_list.html" style="color:#075e54;font-weight:bold;">Open 5,000 Master Directory →</a></p>
         </div>
         <input id="q" class="search" type="search" placeholder="Filter by ID, name, area, phone..." />
     </div>

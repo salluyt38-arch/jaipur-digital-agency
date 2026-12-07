@@ -229,7 +229,7 @@
     <div class="topbar-inner">
       <a href="admin.html" class="brand"><span class="dot"></span> Jaipur Digital Agency — Admin &amp; Leads CRM</a>
       <div class="top-actions">
-        <a href="index.html" class="btn">← 1,000 Client Showcase</a>
+        <a href="index.html" class="btn">← 5,000 Client Showcase</a>
         <button type="button" class="btn btn-primary" onclick="openLeadModal()">+ Add Manual Lead</button>
       </div>
     </div>
@@ -245,7 +245,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a id="scopeSiteLink" href="#" target="_blank" class="btn btn-blue">Open Live Website ↗</a>
         <button type="button" class="btn btn-amber" onclick="switchTab('services')">Edit Proper Services ✎</button>
-        <a href="admin.html" class="btn">Switch to All 1,000 Clients</a>
+        <a href="admin.html" class="btn">Switch to All 5,000 Clients</a>
       </div>
     </div>
 
@@ -260,7 +260,7 @@
     <div class="nav-tabs">
       <button type="button" class="tab-btn active" data-tab="leads">📥 Leads Inbox &amp; CRM</button>
       <button type="button" class="tab-btn" data-tab="services">🛠️ Client Services Editor</button>
-      <button type="button" class="tab-btn" data-tab="clients">🏢 All 1,000 Clients &amp; Outreach</button>
+      <button type="button" class="tab-btn" data-tab="clients">🏢 All 5,000 Clients &amp; Outreach</button>
       <button type="button" class="tab-btn" data-tab="settings">⚙️ Webhook / Google Sheets &amp; Backup</button>
     </div>
 
@@ -322,7 +322,7 @@
             <p style="font-size:0.86rem;color:var(--muted);">Jo proper client ki real services &amp; prices hain woh yahan add/edit karein — Save karte hi us client ki website par wahi services live dikhengi.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="editorClientJump" type="text" placeholder="Client ID (1–1000) or name..." style="width:220px;" />
+            <input id="editorClientJump" type="text" placeholder="Client ID (1–5000) or name..." style="width:220px;" />
             <button type="button" class="btn btn-blue" onclick="jumpToEditorClient()">Load Client</button>
           </div>
         </div>
@@ -364,14 +364,9 @@
       <div class="panel">
         <div class="toolbar">
           <div class="controls-group">
-            <input id="dirSearch" type="search" placeholder="Search 1,000 clients by ID, name, area, phone..." style="min-width:260px;flex:1;" />
+            <input id="dirSearch" type="search" placeholder="Search 5,000 clients by ID, name, area, phone..." style="min-width:260px;flex:1;" />
             <select id="dirCat">
-              <option value="All">All Categories (1,000)</option>
-              <option value="Properties & Builders">Properties &amp; Builders</option>
-              <option value="Restaurant & Cafe">Restaurant &amp; Cafe</option>
-              <option value="Fitness & Gym">Fitness &amp; Gym</option>
-              <option value="Public School & Coaching">Public School &amp; Coaching</option>
-              <option value="Bangles & Handicrafts">Bangles &amp; Handicrafts</option>
+              <option value="All">All Categories (5,000)</option>
             </select>
           </div>
           <span id="dirCount" style="color:var(--muted);font-size:0.86rem;"></span>
@@ -438,8 +433,8 @@
       </div>
       <form id="manualLeadForm">
         <div class="field" style="margin-bottom:10px;">
-          <label>Client ID (1–1000)</label>
-          <input id="mlClientId" type="number" min="1" max="1000" required />
+          <label>Client ID (1–5000)</label>
+          <input id="mlClientId" type="number" min="1" max="5000" required />
         </div>
         <div class="field" style="margin-bottom:10px;">
           <label>Customer Full Name</label>
@@ -500,6 +495,11 @@
       ]);
       clients = await cRes.json();
       catDefaults = await dRes.json();
+
+      const cats = [...new Set(clients.map(c => c.category))].sort();
+      const catOpts = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('leadCatFilter').innerHTML = '<option value="All">All Categories</option>' + catOpts;
+      document.getElementById('dirCat').innerHTML = `<option value="All">All Categories (${clients.length})</option>` + catOpts;
 
       const params = new URLSearchParams(window.location.search);
       const qClient = params.get('client');

@@ -170,4 +170,18 @@
       form.reset();
     });
   }
+
+  const calcArea = document.getElementById('calcArea');
+  const calcTier = document.getElementById('calcTier');
+  const calcResult = document.getElementById('calcResult');
+  function updateCalc() {
+    if (!calcArea || !calcTier || !calcResult) return;
+    const total = Math.max(0, parseFloat(calcArea.value) || 0) * (parseFloat(calcTier.value) || 0);
+    calcResult.textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+  }
+  if (calcArea && calcTier) {
+    calcArea.addEventListener('input', updateCalc);
+    calcTier.addEventListener('change', updateCalc);
+    updateCalc();
+  }
 })();

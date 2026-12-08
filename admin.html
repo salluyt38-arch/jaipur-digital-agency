@@ -261,6 +261,7 @@
       <button type="button" class="tab-btn active" data-tab="leads">📥 Leads Inbox &amp; CRM</button>
       <button type="button" class="tab-btn" data-tab="services">🛠️ Client Services Editor</button>
       <button type="button" class="tab-btn" data-tab="clients">🏢 All 5,000 Clients &amp; Outreach</button>
+      <button type="button" class="tab-btn" data-tab="email-audit">📧 Email &amp; Contact Audit</button>
       <button type="button" class="tab-btn" data-tab="settings">⚙️ Webhook / Google Sheets &amp; Backup</button>
     </div>
 
@@ -390,6 +391,40 @@
       </div>
     </section>
 
+    <!-- TAB 3B: EMAIL & CONTACT AUDIT -->
+    <section id="tab-email-audit" class="tab-panel">
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h3 style="font-size:1.12rem;">Jaipur Real Email &amp; Phone Audit (Pre-Send Approval)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);">5,000 catalog leads have no email (`clients_5000_contact_audit.csv`). Real Justdial + Jaipur website audit below separates Email+Phone vs Phone-Only (Missing Email). Zero emails auto-sent.</p>
+          </div>
+          <div class="controls-group" style="flex:0 1 auto;">
+            <select id="auditBucketFilter" onchange="renderEmailAudit()">
+              <option value="All">All Real Audited Leads</option>
+              <option value="BOTH_EMAIL_AND_PHONE">Email + Phone Ready (Approval Required)</option>
+              <option value="PHONE_ONLY_NO_EMAIL">Phone Only (Email Missing)</option>
+              <option value="NEITHER_FOUND">Neither Found</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Business Name &amp; Area</th>
+                <th>Category</th>
+                <th>Phone</th>
+                <th>Email(s)</th>
+                <th>Status / Approval</th>
+              </tr>
+            </thead>
+            <tbody id="emailAuditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 4: SETTINGS & WEBHOOK -->
     <section id="tab-settings" class="tab-panel">
       <div class="panel">
@@ -468,6 +503,7 @@
 
     let clients = [];
     let catDefaults = {};
+    let emailAuditRows = [];
     let scopedClientId = null;
     let editorClientId = '1';
     let dirPage = 1;
@@ -495,6 +531,10 @@
       ]);
       clients = await cRes.json();
       catDefaults = await dRes.json();
+      try {
+        const aRes = await fetch('./14_Worklog/real_jaipur_email_phone_audit.json');
+        if (aRes.ok) emailAuditRows = await aRes.json();
+      } catch {}
 
       const cats = [...new Set(clients.map(c => c.category))].sort();
       const catOpts = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
@@ -524,6 +564,25 @@
       renderKPIs();
       renderLeads();
       renderDirectory();
+      renderEmailAudit();
+    }
+
+    function renderEmailAudit() {
+      const tbody = document.getElementById('emailAuditBody');
+      if (!tbody) return;
+      const filter = (document.getElementById('auditBucketFilter') || {}).value || 'All';
+      const rows = emailAuditRows.filter(r => filter === 'All' || r.contact_bucket === filter);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No records found (or open via local HTTP server to load 14_Worklog/real_jaipur_email_phone_audit.json).</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td><strong>${esc(r.business_name)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(r.address)}</div></td>
+        <td>${esc(r.category)}</td>
+        <td>${r.phone ? esc(r.phone) : '<span style="color:var(--muted);">Missing</span>'}</td>
+        <td>${r.email ? esc(r.email) : '<span style="color:var(--muted);">Missing on Justdial</span>'}</td>
+        <td><span class="badge ${r.contact_bucket === 'BOTH_EMAIL_AND_PHONE' ? 'b-ok' : 'b-warn'}">${esc(r.mail_approval)}</span></td>
+      </tr>`).join('');
     }
 
     function renderKPIs() {
@@ -534,7 +593,7 @@
       const paidCount = Object.values(paid).filter(Boolean).length;
 
       document.getElementById('kpiLeads').textContent = leads.length;
-      document.getElementById('kpiLeadsSub').textContent = scopedClientId ? 'This client only' : 'Across all 1,000 clients';
+      document.getElementById('kpiLeadsSub').textContent = scopedClientId ? 'This client only' : `Across all ${clients.length.toLocaleString('en-IN')} clients`;
       document.getElementById('kpiNew').textContent = leads.filter(l => l.status === 'New').length;
       document.getElementById('kpiConverted').textContent = leads.filter(l => l.status === 'Converted').length;
       document.getElementById('kpiCustom').textContent = Object.keys(overrides).length;

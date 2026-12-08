@@ -1,29 +1,27 @@
 # Jaipur Digital Agency — Cold Email Pitch Templates (`marco`)
 
-> Strictly **PENDING USER APPROVAL** before sending to any verified email.
+> Strictly **PENDING USER APPROVAL** before sending to any verified email. Text + Links only (no voice MP3).
 
-## 1. General Business Website Demo + Portfolio Email
-- **Subject:** `{{Business Name}} — Aapki Ready Website Demo & Agency Portfolio (₹350 Offer)`
+## 1. General Business Website + SoundWave Portfolio Email
+- **Subject:** `{{Business Name}} — Custom Website & Live Portfolio (₹350 Offer)`
 - **Body (Hinglish + Professional):**
   Namaste {{Business Name}} Team,
 
-  Jaipur mein aapke **{{Category}}** ka kaam dekha. Humne aapke business ke liye ek clean mobile-friendly website demo & contractor showcase ready kiya hai:
+  Jaipur mein aapke **{{Category}}** ka kaam dekha. Hum local businesses aur contractors ke liye fast mobile websites aur custom web apps banate hain:
   - **Agency Resume & Portfolio:** https://salluyt38-arch.github.io/jaipur-digital-agency/portfolio_resume.html
   - **Flagship Live App Built By Us (SoundWave Music & Video):** https://soundwave-5y5z.onrender.com/
-  - **Live Demo Reference:** https://salluyt38-arch.github.io/jaipur-digital-agency/13_Website_Demos/generated_pages/1_plumbing.html
+  - **Sample Website Layout:** https://salluyt38-arch.github.io/jaipur-digital-agency/13_Website_Demos/restaurant_demo.html
 
-  **What You Get (₹350 One-Time Starter Plan):**
+  **What You Get (₹350 Starter Plan):**
   1. Direct WhatsApp booking button + Click-to-Call link
-  2. Services list, rate estimator & Google Maps direction card
-  3. Zero monthly fee — Custom Pro Upgrade (`₹4,999`) optional
-
-  Agar aap chahein toh hum aapke naam, phone number, photos aur service rates ke saath isse aaj hi live kar sakte hain.
+  2. Aapke real services, phone number, photos aur Google Maps location card
+  3. Zero monthly fee — Custom Pro Web Apps & Domain (`₹4,999`) optional
 
   Reply karein ya WhatsApp par "DEMO" likhein.
   Regards,
   **Jaipur Digital Agency** (`salluyt38@gmail.com`)
 
 ## 2. Clean Text-Only Follow-Up (No Voice Attachment)
-- **Subject:** `Follow-Up: {{Business Name}} Website Demo & SoundWave Portfolio`
-- **Format:** Text + Links only (`portfolio_resume.html`, `https://soundwave-5y5z.onrender.com/`, and demo URL — no voice MP3 attached).
+- **Subject:** `Follow-Up: {{Business Name}} Custom Website & SoundWave Portfolio`
+- **Format:** Text + Links only (`portfolio_resume.html`, `https://soundwave-5y5z.onrender.com/`, and `13_Website_Demos/restaurant_demo.html`).
 - **Rule:** Never dispatch without explicit approval from user (`mail_approval == "APPROVED"`).

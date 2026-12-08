@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Opening Jaipur Digital Agency Demo...</title>
+  <title>Page Not Found — Jaipur Digital Agency</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -29,46 +29,10 @@
 </head>
 <body>
   <div class="box">
-    <h2 style="margin-top:0;">Redirecting to Live Website...</h2>
-    <p id="msg" style="color:#cbd5e1;">Matching your Jaipur Digital Agency demo link...</p>
-    <p style="margin-top:16px;"><a href="/jaipur-digital-agency/">Open All 1,000 Client Demos →</a></p>
+    <h2 style="margin-top:0;">Page Removed or Moved</h2>
+    <p style="color:#cbd5e1;">Yeh link ab active nahi hai. Hamara main portfolio aur live SoundWave showcase yahan dekhein:</p>
+    <p style="margin-top:16px;"><a href="/jaipur-digital-agency/portfolio_resume.html">Open Portfolio &amp; Resume →</a></p>
+    <p style="margin-top:8px;"><a href="/jaipur-digital-agency/">Go to Agency Home →</a></p>
   </div>
-  <script>
-    (async function () {
-      const BASE = '/jaipur-digital-agency/';
-      const fullPath = window.location.pathname;
-      const lower = fullPath.toLowerCase();
-
-      if (lower.endsWith('/payment_page.html') && !lower.includes('/13_website_demos/')) {
-        window.location.replace(BASE + '13_Website_Demos/payment_page.html' + window.location.search);
-        return;
-      }
-
-      try {
-        const res = await fetch(BASE + 'assets/clients.json');
-        const clients = await res.json();
-        const filePart = fullPath.split('/').pop() || '';
-        const cleanSlug = filePart.replace(/\.html$/i, '').toLowerCase();
-        const idMatch = cleanSlug.match(/^(\d+)(?:_|$)/);
-
-        let target = null;
-        if (idMatch) {
-          target = clients.find(c => String(c.id) === idMatch[1]);
-        }
-        if (!target && cleanSlug) {
-          const norm = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-          const wanted = norm(cleanSlug.replace(/^\d+_/, ''));
-          target = clients.find(c => norm(c.name) === wanted || norm(c.name).includes(wanted));
-        }
-
-        if (target && target.path) {
-          window.location.replace(BASE + target.path + window.location.search);
-          return;
-        }
-      } catch (e) {}
-
-      document.getElementById('msg').textContent = 'Page moved! Please choose your client demo from the hub.';
-    })();
-  </script>
 </body>
 </html>

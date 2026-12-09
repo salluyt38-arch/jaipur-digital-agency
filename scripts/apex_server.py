@@ -63,6 +63,9 @@ class ApexAgentHandler(http.server.SimpleHTTPRequestHandler):
         else:
             super().do_GET()
 
+class ThreadingTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    allow_reuse_address = True
+
 print(f"🚀 Apex Real-Time Worker Agent running at http://localhost:{PORT}")
-with socketserver.TCPServer(("", PORT), ApexAgentHandler) as httpd:
+with ThreadingTCPServer(("", PORT), ApexAgentHandler) as httpd:
     httpd.serve_forever()

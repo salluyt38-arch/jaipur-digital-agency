@@ -20,8 +20,9 @@
         a { color: #38bdf8; text-decoration: none; display: inline-block; margin-top: 5px; }
     </style>
     <script>
+        const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'http://localhost:9000';
         function fetchStatus() {
-            fetch('/api/status')
+            fetch(API_BASE + '/api/status')
                 .then(res => res.json())
                 .then(data => {
                     document.getElementById('status-badge').innerText = data.status.toUpperCase();
@@ -37,6 +38,12 @@
                     const term = document.getElementById('term-logs');
                     term.innerText = logHtml;
                     term.scrollTop = term.scrollHeight;
+                })
+                .catch(err => {
+                    const b = document.getElementById('status-badge');
+                    b.innerText = 'OFFLINE - Server band hai';
+                    b.style.background = '#ef4444';
+                    document.getElementById('term-logs').innerText = 'Server se connection nahi mila.\nDashboard ko is link se kholo: http://localhost:9000/apex_dashboard.html\nGitHub wale link par real-time agent nahi chal sakta.';
                 });
         }
 
@@ -47,7 +54,7 @@
                 alert('Please enter a task name!');
                 return;
             }
-            fetch('/api/run?task=' + encodeURIComponent(taskName))
+            fetch(API_BASE + '/api/run?task=' + encodeURIComponent(taskName))
                 .then(res => res.json())
                 .then(data => {
                     if(data.status === 'busy') {

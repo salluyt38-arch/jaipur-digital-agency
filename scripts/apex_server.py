@@ -39,14 +39,14 @@ class ApexAgentHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=DIRECTORY, **kwargs)
 
     def do_GET(self):
-        if self.path == "/api/status":
+        parsed_url = urllib.parse.urlparse(self.path)
+        if parsed_url.path == "/api/status":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(json.dumps(agent_state).encode("utf-8"))
-        elif self.path.startswith("/api/run?task="):
-            query = urllib.parse.urlparse(self.path).query
-            params = urllib.parse.parse_qs(query)
+        elif parsed_url.path == "/api/run":
+            params = urllib.parse.parse_qs(parsed_url.query)
             task_name = urllib.parse.unquote(params.get("task", ["General Task"])[0])
             
             if agent_state["status"] == "idle":

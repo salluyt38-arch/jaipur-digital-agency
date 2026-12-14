@@ -4,3 +4,17 @@ node_modules/
 14_Worklog/real_jaipur_email_phone_audit.json
 14_Worklog/wa_bulk_history.csv
 14_Worklog/wa_optout.csv
+14_Worklog/gmaps_10k_verified_ready.csv
+14_Worklog/gmaps_10k_verified_ready.json
+14_Worklog/gmaps_10k_audit_skipped.csv
+14_Worklog/business_10k_gmails.csv
+14_Worklog/business_10k_gmails.json
+14_Worklog/shards/
+gmail_export_all.csv
+leads/
+leads_all_india_batch1.csv
+leads_*.csv
+cache/
+13_Automations/__pycache__/
+13_Automations/test.mp3
+05_Videos/

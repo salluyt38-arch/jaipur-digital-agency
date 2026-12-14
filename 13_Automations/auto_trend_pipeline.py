@@ -16,8 +16,36 @@ def sh(cmd, timeout=300):
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
     return r.stdout, r.stderr, r.returncode
 
+AI_TECH_RE = re.compile(
+    r"\b(ai|a\.i\.|artificial intelligence|chatgpt|gpt|openai|gemini|copilot|"
+    r"grok|llm|machine learning|deep learning|robot|robotics|automation|"
+    r"tech|technology|software|app|startup|saas|cyber|coding|programmer|"
+    r"samsung|apple|iphone|android|pixel|oneplus|xiaomi|vivo|oppo|realme|"
+    r"google|microsoft|meta|whatsapp|instagram|youtube|telegram|snapchat|"
+    r"laptop|computer|chip|semiconductor|nvidia|intel|amd|qualcomm|"
+    r"sarvam|ollama|open source|internet|5g|6g|iot|drone|ev|tesla)\b", re.I)
+
+def filter_ai_tech(items):
+    """Keep only AI/tech-related trends (channel is AI/Tech India).
+    Return matched items, or [] if none match."""
+    return [t for t in items if AI_TECH_RE.search(t)]
+
 def get_trends(geo="IN", limit=8):
-    # 1) pytrends if available
+    # 1) Google Trends RSS (verified live 2026-12: old daily/rss endpoint 404s,
+    #    new endpoint is trends.google.com/trending/rss).
+    #    Filter to AI/tech only — channel content stays on-brand; if the daily
+    #    top-20 has no AI/tech item (common), fall through to curated list.
+    try:
+        url = f"https://trends.google.com/trending/rss?geo={geo}"
+        t = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+        items = re.findall(r"<title>([^<]+)</title>", t)[1:21]
+        matched = filter_ai_tech(items)[:limit]
+        if matched:
+            return matched, "rss+ai-filter"
+        print(f"[trends] rss live but no AI/tech match in: {items[:5]}...")
+    except Exception as e:
+        print(f"[trends] rss failed: {type(e).__name__}")
+    # 2) pytrends fallback (trending_searches endpoint deprecated 404 as of 2026-12)
     try:
         from pytrends.request import TrendReq
         p = TrendReq(hl="en-IN", tz=330)
@@ -27,15 +55,6 @@ def get_trends(geo="IN", limit=8):
             return items, "pytrends"
     except Exception as e:
         print(f"[trends] pytrends unavailable: {type(e).__name__}")
-    # 2) Google Trends RSS (may 404; fallback below)
-    try:
-        url = f"https://trends.google.com/trendingsearches/daily/rss?geo={geo}"
-        t = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
-        items = re.findall(r"<title>([^<]+)</title>", t)[1:1+limit]
-        if items:
-            return items, "rss"
-    except Exception as e:
-        print(f"[trends] rss failed: {type(e).__name__}")
     # 3) curated fallback (AI/Tech India, refreshed from web search evidence)
     return ["artificial intelligence india", "chatgpt india", "sarvam ai",
             "generative ai india", "ai startups india", "machine learning jobs india",
